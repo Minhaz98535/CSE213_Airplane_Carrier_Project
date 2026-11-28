@@ -73,7 +73,7 @@ public class MaintenanceLogisticsOfficerDashboardViewController
 
     @javafx.fxml.FXML
     public void viewToolsInventoryButtonOnAction(ActionEvent actionEvent) throws IOException {
-        Helper.sceneSwitcher(actionEvent,"/com/example/airplane_carrier_project_cse213/minhaz/mlo-view-maintenance-tools-inventory-view.fxml");
+        Helper.sceneSwitcher(actionEvent,"/com/example/airplane_carrier_project_cse213/minhaz/mlo-view-maintenace-tools-inventory-view.fxml");
     }
 
     @javafx.fxml.FXML
