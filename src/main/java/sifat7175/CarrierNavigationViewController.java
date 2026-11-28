@@ -1,70 +1,100 @@
 package sifat7175;
 
+import NonUser.gps;
+import com.example.airplane_carrier_project_cse213.Helper;
 import javafx.event.ActionEvent;
+import javafx.fxml.FXML;
 import javafx.scene.control.Label;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
+import javafx.scene.control.cell.PropertyValueFactory;
 
-public class CarrierNavigationViewController
-{
-    @javafx.fxml.FXML
-    private TableColumn distanceTableCollumn;
-    @javafx.fxml.FXML
+import java.io.IOException;
+import java.util.ArrayList;
+
+public class CarrierNavigationViewController {
+
+    @FXML
+    private TableColumn<gps, Double> distanceTableCollumn;
+    @FXML
     private Label vesselLable;
-    @javafx.fxml.FXML
-    private TableColumn riskstatusTableCollumn;
-    @javafx.fxml.FXML
-    private TableColumn vesselidTableCollumn;
-    @javafx.fxml.FXML
-    private TableView nearbyvesseltraficTableView;
-    @javafx.fxml.FXML
+    @FXML
+    private TableColumn<gps, String> riskstatusTableCollumn;
+    @FXML
+    private TableColumn<gps, String> vesselidTableCollumn;
+    @FXML
+    private TableView<gps> nearbyvesseltraficTableView;
+    @FXML
     private Label vessellabel;
 
-    @javafx.fxml.FXML
+    @FXML
     public void initialize() {
+        vesselidTableCollumn.setCellValueFactory(new PropertyValueFactory<>("aisId"));
+        distanceTableCollumn.setCellValueFactory(new PropertyValueFactory<>("range"));
+        riskstatusTableCollumn.setCellValueFactory(new PropertyValueFactory<>("riskLevel"));
+
+        loadVessels();
     }
 
-    @javafx.fxml.FXML
-    public void trackingnearbyvesselsOnAction(ActionEvent actionEvent) {
+    private void loadVessels() {
+        ArrayList<gps> vessels = gps.getDummyNearbyVessels();
+        nearbyvesseltraficTableView.getItems().clear();
+        nearbyvesseltraficTableView.getItems().addAll(vessels);
+        vesselLable.setText(String.valueOf(vessels.size()));
     }
 
-    @javafx.fxml.FXML
-    public void contactcaptainOnAction(ActionEvent actionEvent) {
-    }
-
-    @javafx.fxml.FXML
-    public void windOnAction(ActionEvent actionEvent) {
-    }
-
-    @javafx.fxml.FXML
-    public void dashboardOnAction(ActionEvent actionEvent) {
-    }
-
-    @javafx.fxml.FXML
+    @FXML
     public void loadnearbyvesselOnActionButton(ActionEvent actionEvent) {
+        loadVessels();
     }
 
-    @javafx.fxml.FXML
-    public void incidentreportOnAction(ActionEvent actionEvent) {
+    @FXML
+    public void dashboardOnAction(ActionEvent actionEvent) throws IOException {
+        Helper.sceneSwitcher(actionEvent, "/com/example/airplane_carrier_project_cse213/sifat7175/carrierNavigationDashboard.fxml");
     }
 
-    @javafx.fxml.FXML
-    public void createrouteOnAction(ActionEvent actionEvent) {
+    @FXML
+    public void trackingnearbyvesselsOnAction(ActionEvent actionEvent) throws IOException {
+        Helper.sceneSwitcher(actionEvent, "/com/example/airplane_carrier_project_cse213/sifat7175/carrierNavigationNearByTrackingVessel.fxml");
     }
 
-    @javafx.fxml.FXML
-    public void logoutOnAction(ActionEvent actionEvent) {
+    @FXML
+    public void voyagestatusOnAction(ActionEvent actionEvent) throws IOException {
+        Helper.sceneSwitcher(actionEvent, "/com/example/airplane_carrier_project_cse213/sifat7175/carriernnavigationVoyagestatusOverview.fxml");
     }
 
-    @javafx.fxml.FXML
-    public void chartoverlaysOnAction(ActionEvent actionEvent) {
+    @FXML
+    public void createrouteOnAction(ActionEvent actionEvent) throws IOException {
+        Helper.sceneSwitcher(actionEvent, "/com/example/airplane_carrier_project_cse213/sifat7175/carrierNavigationCreateRoute.fxml");
     }
 
-    @javafx.fxml.FXML
-    public void positionhistorylogOnAction(ActionEvent actionEvent) {
+    @FXML
+    public void chartoverlaysOnAction(ActionEvent actionEvent) throws IOException {
+        Helper.sceneSwitcher(actionEvent, "/com/example/airplane_carrier_project_cse213/sifat7175/carrierNavigationViewingNavigationHazardAlert.fxml");
     }
 
-    @javafx.fxml.FXML
-    public void voyagestatusOnAction(ActionEvent actionEvent) {
+    @FXML
+    public void windOnAction(ActionEvent actionEvent) throws IOException {
+        Helper.sceneSwitcher(actionEvent, "/com/example/airplane_carrier_project_cse213/sifat7175/carrierNavigationWindSpeedDirection.fxml");
+    }
+
+    @FXML
+    public void positionhistorylogOnAction(ActionEvent actionEvent) throws IOException {
+        Helper.sceneSwitcher(actionEvent, "/com/example/airplane_carrier_project_cse213/sifat7175/carrierNavigationHistoryLog.fxml");
+    }
+
+    @FXML
+    public void contactcaptainOnAction(ActionEvent actionEvent) throws IOException {
+        Helper.sceneSwitcher(actionEvent, "/com/example/airplane_carrier_project_cse213/sifat7175/carrierNavigationContactCaptain.fxml");
+    }
+
+    @FXML
+    public void incidentreportOnAction(ActionEvent actionEvent) throws IOException {
+        Helper.sceneSwitcher(actionEvent, "/com/example/airplane_carrier_project_cse213/sifat7175/carrierNavigationIncidentReport.fxml");
+    }
+
+    @FXML
+    public void logoutOnAction(ActionEvent actionEvent) throws IOException {
+        Helper.sceneSwitcher(actionEvent, "/com/example/airplane_carrier_project_cse213/login-view.fxml");
     }
 }
