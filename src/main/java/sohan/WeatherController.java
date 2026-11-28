@@ -1,5 +1,5 @@
 package sohan;
-
+import NonUser.WeatherInfo;
 import javafx.fxml.FXML;
 import javafx.event.ActionEvent;
 import javafx.scene.control.ComboBox;

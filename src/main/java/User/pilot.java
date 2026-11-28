@@ -1,38 +1,15 @@
 package User;
 
-public class pilot {
-    private String pilotId;
-    private String name;
-    private String email;
-    private String phone;
+import java.time.LocalDate;
+
+public class Pilot extends User {
     private String licenseNo;
     private String assignedAircraftId;
-    private String password;
 
-    public pilot(String assignedAircraftId, String email, String licenseNo, String name, String password, String phone, String pilotId) {
-        this.assignedAircraftId = assignedAircraftId;
-        this.email = email;
+    public Pilot(String fullName, String email, String password, String mobileNo, String gender, String role, LocalDate dateOfBirth, int userId, String licenseNo, String assignedAircraftId) {
+        super(fullName, email, password, mobileNo, gender, role, dateOfBirth, userId);
         this.licenseNo = licenseNo;
-        this.name = name;
-        this.password = password;
-        this.phone = phone;
-        this.pilotId = pilotId;
-    }
-
-    public String getAssignedAircraftId() {
-        return assignedAircraftId;
-    }
-
-    public void setAssignedAircraftId(String assignedAircraftId) {
         this.assignedAircraftId = assignedAircraftId;
-    }
-
-    public String getEmail() {
-        return email;
-    }
-
-    public void setEmail(String email) {
-        this.email = email;
     }
 
     public String getLicenseNo() {
@@ -43,35 +20,11 @@ public class pilot {
         this.licenseNo = licenseNo;
     }
 
-    public String getName() {
-        return name;
+    public String getAssignedAircraftId() {
+        return assignedAircraftId;
     }
 
-    public void setName(String name) {
-        this.name = name;
-    }
-
-    public String getPassword() {
-        return password;
-    }
-
-    public void setPassword(String password) {
-        this.password = password;
-    }
-
-    public String getPhone() {
-        return phone;
-    }
-
-    public void setPhone(String phone) {
-        this.phone = phone;
-    }
-
-    public String getPilotId() {
-        return pilotId;
-    }
-
-    public void setPilotId(String pilotId) {
-        this.pilotId = pilotId;
+    public void setAssignedAircraftId(String assignedAircraftId) {
+        this.assignedAircraftId = assignedAircraftId;
     }
 }

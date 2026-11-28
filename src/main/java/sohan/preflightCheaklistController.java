@@ -1,3 +1,4 @@
+
 package sohan;
 
 import javafx.fxml.FXML;
@@ -19,10 +20,15 @@ public class preflightCheaklistController {
     @FXML
     private Label preflightCheakedlistfxid;
 
+
     @FXML
     public void initialize() {
-        preflightCheakedlistfxid.setText("Pre-Flight Checklist");
+
+        preflightCheakedlistfxid.setText(
+                "Pre-Flight Checklist"
+        );
     }
+
 
     @FXML
     public void cancelbutton(ActionEvent actionEvent) {
@@ -31,24 +37,40 @@ public class preflightCheaklistController {
         enginecheakedcheakbox.setSelected(false);
         communicationsystemcheaked.setSelected(false);
 
+        preflightCheakedlistfxid.setText(
+                "Pre-Flight Checklist"
+        );
     }
+
 
     @FXML
     public void submitbutton(ActionEvent actionEvent) {
+
+        boolean fuelChecked =
+                fuellevelcheakedBox.isSelected();
+
+        boolean engineChecked =
+                enginecheakedcheakbox.isSelected();
 
         boolean communicationChecked =
                 communicationsystemcheaked.isSelected();
 
 
+        // Check all checklist items
+        if (!fuelChecked ||
+                !engineChecked ||
+                !communicationChecked) {
+
             preflightCheakedlistfxid.setText(
                     "Please complete all checklist items!"
             );
+
             return;
         }
+
 
         preflightCheakedlistfxid.setText(
                 "Pre-flight checklist completed!"
         );
-
     }
 }
