@@ -1,27 +1,21 @@
 package sohan;
 
-import NonUser.FlightReport;
 import javafx.fxml.FXML;
 import javafx.event.ActionEvent;
 import javafx.scene.control.DatePicker;
 import javafx.scene.control.Label;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
-import NonUser.FlightReport;
 
 public class PilotFlightHistoryController {
 
     @FXML
-    private TableColumn<FlightReport,Integer> flightidCol;
 
     @FXML
-    private TableColumn<FlightReport,String> arrivalCol;
 
     @FXML
-    private TableColumn<FlightReport,Integer> aircraftIdCol;
 
     @FXML
-    private TableColumn<FlightReport,String> statusCol;
 
     @FXML
     private Label noflighthistorymassage;

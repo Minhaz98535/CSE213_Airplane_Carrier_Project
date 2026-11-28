@@ -1,6 +1,5 @@
 package sohan;
 
-import NonUser.FlightClearance;
 import javafx.fxml.FXML;
 import javafx.event.ActionEvent;
 import javafx.scene.control.ComboBox;
@@ -11,13 +10,10 @@ import javafx.scene.control.TableView;
 public class requestClearanceController {
 
     @FXML
-    private TableColumn<FlightClearance,Integer> flightidCol;
 
     @FXML
-    private TableColumn<FlightClearance,Integer> aircraftidCol;
 
     @FXML
-    private TableColumn<FlightClearance,String> missionCol;
 
     @FXML
     private Label showaicraftnotreadymassage;
