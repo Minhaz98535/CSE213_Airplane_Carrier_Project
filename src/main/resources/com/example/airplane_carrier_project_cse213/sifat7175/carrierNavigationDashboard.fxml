@@ -64,7 +64,7 @@
                 <Font name="Arial Bold Italic" size="14.0" />
             </font>
         </Button>
-        <Button alignment="CENTER" layoutX="8.0" layoutY="376.0" mnemonicParsing="false" onAction="#positionhistorylogOnAction" prefHeight="37.0" prefWidth="242.0" text="Position History log">
+        <Button alignment="CENTER" layoutX="8.0" layoutY="376.0" mnemonicParsing="false" onAction="#createweatherreportOnAction" prefHeight="37.0" prefWidth="242.0" text="Create Weather Report">
             <font>
                 <Font name="Arial" size="19.0" />
             </font>
@@ -93,7 +93,7 @@
                 <Font size="20.0" />
             </font>
         </Label>
-        <Button alignment="CENTER" layoutX="9.0" layoutY="427.0" mnemonicParsing="false" onAction="#contactcaptainOnAction" prefHeight="37.0" prefWidth="242.0" text="Contact Captain">
+        <Button alignment="CENTER" layoutX="9.0" layoutY="427.0" mnemonicParsing="false" onAction="#createnavigationreportOnAction" prefHeight="37.0" prefWidth="242.0" text="Create Navigation Report">
             <font>
                 <Font name="Arial" size="19.0" />
             </font>

@@ -19,13 +19,13 @@ public class CarrierNavigationViewController {
     @FXML
     private Label vesselLable;
     @FXML
+    private Label vessellebel;
+    @FXML
     private TableColumn<gps, String> riskstatusTableCollumn;
     @FXML
     private TableColumn<gps, String> vesselidTableCollumn;
     @FXML
     private TableView<gps> nearbyvesseltraficTableView;
-    @FXML
-    private Label vessellabel;
 
     @FXML
     public void initialize() {
@@ -79,13 +79,13 @@ public class CarrierNavigationViewController {
     }
 
     @FXML
-    public void positionhistorylogOnAction(ActionEvent actionEvent) throws IOException {
-        Helper.sceneSwitcher(actionEvent, "/com/example/airplane_carrier_project_cse213/sifat7175/carrierNavigationHistoryLog.fxml");
+    public void createweatherreportOnAction(ActionEvent actionEvent) throws IOException {
+        Helper.sceneSwitcher(actionEvent, "/com/example/airplane_carrier_project_cse213/sifat7175/carriernavigationcreateweatherreport.fxml");
     }
 
     @FXML
-    public void contactcaptainOnAction(ActionEvent actionEvent) throws IOException {
-        Helper.sceneSwitcher(actionEvent, "/com/example/airplane_carrier_project_cse213/sifat7175/carrierNavigationContactCaptain.fxml");
+    public void createnavigationreportOnAction(ActionEvent actionEvent) throws IOException {
+        Helper.sceneSwitcher(actionEvent, "/com/example/airplane_carrier_project_cse213/sifat7175/carriernavugationCreateNavigationReport.fxml");
     }
 
     @FXML
