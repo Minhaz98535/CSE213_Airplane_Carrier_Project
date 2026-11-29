@@ -1,6 +1,7 @@
 package swapnil;
 
 import NonUser.Aircraft;
+import NonUser.Message;
 import NonUser.Mission;
 import com.example.airplane_carrier_project_cse213.Helper;
 import javafx.event.ActionEvent;
@@ -70,11 +71,36 @@ public class CarrierCaptainDashboardViewController
         return aircrafts;
     }
 
+    public ArrayList<Message> readMessages(String binFile) throws IOException {
+        ArrayList <Message> aircrafts = new ArrayList<Message>();
+        File f;
+        FileInputStream fis;
+        ObjectInputStream ois;
+        f = new File(binFile);
+        if (!f.exists() || f.length() == 0) {
+            return aircrafts;
+        }
+        fis = new FileInputStream(f);
+        ois = new ObjectInputStream(fis);
+        Message m;
+        try{
+            while(true){
+                m = (Message) ois.readObject();
+                aircrafts.add(m);
+            }
+        }catch (EOFException | ClassNotFoundException e){
+        }
+
+        ois.close();
+        return aircrafts;
+    }
+
     @javafx.fxml.FXML
     public void initialize() throws IOException {
 
         ArrayList <Mission> missions = readMissions("missions.bin");
         ArrayList <Aircraft> aircrafts = readAircrafts("aircrafts.bin");
+        ArrayList <Message> messages = readMessages("messages.bin");
         int missionCnt = 0;
         for(Mission m : missions){
             if(m.getMissionStatus().equals("In Progress")){
@@ -89,10 +115,17 @@ public class CarrierCaptainDashboardViewController
             }
         }
 
+        int msgCnt= 0;
+        for(Message m : messages){
+            if(m.getDeliveryStatus().equals("Unread")){
+                msgCnt++;
+            }
+        }
+
         activeMissionCountLabel.setText("" + missionCnt);
         readyAircraftCountLabel.setText("" + aircraftCnt);
-        pendingFlightCountLabel.setText("");
-        unreadMessageCountLabel.setText("3 Unread Message");
+        pendingFlightCountLabel.setText("2 Pending Flight Approval");
+        unreadMessageCountLabel.setText(msgCnt + " Unread Message");
 
     }
 
