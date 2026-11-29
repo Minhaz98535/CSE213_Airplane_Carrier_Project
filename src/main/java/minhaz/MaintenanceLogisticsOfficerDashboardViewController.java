@@ -1,20 +1,19 @@
 package minhaz;
 
+import NonUser.Aircraft;
+import NonUser.InventoryItem;
+import User.User;
 import com.example.airplane_carrier_project_cse213.Helper;
 import javafx.event.ActionEvent;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 
-import java.io.IOException;
+import java.io.*;
 
 public class MaintenanceLogisticsOfficerDashboardViewController
 {
     @javafx.fxml.FXML
     private Button logOutButton;
-    @javafx.fxml.FXML
-    private Label aircraftReadyLabel;
-    @javafx.fxml.FXML
-    private Label crewNumberLabel;
     @javafx.fxml.FXML
     private Button updateInventorySceneButton;
     @javafx.fxml.FXML
@@ -24,16 +23,41 @@ public class MaintenanceLogisticsOfficerDashboardViewController
     @javafx.fxml.FXML
     private Button addInventorySceneButton;
     @javafx.fxml.FXML
-    private Button reportInventorySceneButton;
-    @javafx.fxml.FXML
     private Button logAircraftSceneButton;
     @javafx.fxml.FXML
     private Button viewToolsInventoryButton;
     @javafx.fxml.FXML
-    private Button updateToolsInventoryButton;
+    private Label totalCountLabel;
+    @javafx.fxml.FXML
+    private Label mToolCountLabel;
+    @javafx.fxml.FXML
+    private Label spCountLabel;
+
+    public int countTools(String binFile) throws IOException {
+        File f = new File(binFile);
+        if (!f.exists() || f.length() == 0) {
+            return 0;
+        }
+        int count = 0;
+        try (ObjectInputStream ois = new ObjectInputStream(new FileInputStream(f))) {
+            while (true) {
+                InventoryItem u = (InventoryItem) ois.readObject();
+                count++;
+            }
+        } catch (EOFException | ClassNotFoundException ignored) {
+        }
+        return count;
+    }
+
 
     @javafx.fxml.FXML
-    public void initialize() {
+    public void initialize() throws IOException {
+        int mTools = countTools("maintenanceTools.bin");
+        int spTools = countTools("spareParts.bin");
+        int total = mTools + spTools;
+        mToolCountLabel.setText(mTools+"");
+        spCountLabel.setText(spTools+"");
+        totalCountLabel.setText(total+"");
     }
 
     @javafx.fxml.FXML
@@ -56,10 +80,6 @@ public class MaintenanceLogisticsOfficerDashboardViewController
         Helper.sceneSwitcher(actionEvent,"/com/example/airplane_carrier_project_cse213/minhaz/mlo-update-existing-items-view.fxml");
     }
 
-    @javafx.fxml.FXML
-    public void reportInventorySceneButtonOnAction(ActionEvent actionEvent) throws IOException {
-        Helper.sceneSwitcher(actionEvent,"/com/example/airplane_carrier_project_cse213/minhaz/mlo-report-inventory-shortage-view.fxml");
-    }
 
     @javafx.fxml.FXML
     public void sparePartsSceneButtonOnAction(ActionEvent actionEvent) throws IOException {
@@ -73,11 +93,8 @@ public class MaintenanceLogisticsOfficerDashboardViewController
 
     @javafx.fxml.FXML
     public void viewToolsInventoryButtonOnAction(ActionEvent actionEvent) throws IOException {
-        Helper.sceneSwitcher(actionEvent,"/com/example/airplane_carrier_project_cse213/minhaz/mlo-view-maintenance-tools-inventory-view.fxml");
+        Helper.sceneSwitcher(actionEvent,"/com/example/airplane_carrier_project_cse213/minhaz/mlo-view-maintenace-tools-inventory-view.fxml");
     }
 
-    @javafx.fxml.FXML
-    public void updateToolsInventoryButtonOnAction(ActionEvent actionEvent) throws IOException {
-        Helper.sceneSwitcher(actionEvent,"/com/example/airplane_carrier_project_cse213/minhaz/mlo-update-tools-inventory-view.fxml");
-    }
+
 }

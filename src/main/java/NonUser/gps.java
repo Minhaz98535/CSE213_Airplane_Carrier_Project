@@ -18,7 +18,7 @@ public class gps implements Serializable {
     public gps() {
         this.vesselName = "USS Enterprise (Self)";
         this.aisId = "AIS-99900";
-        this.latitude = 21.4272;   // বঙ্গোপসাগরের কাছাকাছি ডামি লোকেশন
+        this.latitude = 21.4272;
         this.longitude = 91.9702;
         this.speed = 22.5;
         this.heading = "180° S";
@@ -73,4 +73,7 @@ public class gps implements Serializable {
         list.add(new gps("MV Padma Express", "AIS-4512", 18.0, 16.4, "320° NW", "Low"));
         return list;
     }
+    public static double routeDistance = 300;
+    public static String destinationWaypoint = "Marshal Point";
+    public static String currentGpsPosition = "21° 18.4' N";
 }

@@ -1,14 +1,56 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<?import java.lang.*?>
-<?import java.util.*?>
-<?import javafx.scene.*?>
-<?import javafx.scene.control.*?>
-<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.text.Font?>
 
-<AnchorPane xmlns="http://javafx.com/javafx"
-            xmlns:fx="http://javafx.com/fxml"
-            fx:controller="CONTROLLER_NAME"
-            prefHeight="400.0" prefWidth="600.0">
-
+<AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="600.0" prefWidth="1024.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="minhaz.FdoCreateAppointmentsViewController">
+   <children>
+      <TableView fx:id="patientListTableView" layoutX="80.0" layoutY="129.0" prefHeight="200.0" prefWidth="852.0">
+        <columns>
+          <TableColumn fx:id="idCol" prefWidth="75.0" text="Id" />
+            <TableColumn fx:id="nameCol" prefWidth="141.59999084472656" text="Name" />
+            <TableColumn fx:id="diseaseCol" prefWidth="108.79998779296875" text="Disease" />
+            <TableColumn fx:id="statusCol" prefWidth="78.39996337890625" text="Status" />
+            <TableColumn fx:id="dateCol" prefWidth="118.4000244140625" text="Date" />
+            <TableColumn fx:id="descriptionCol" prefWidth="332.800048828125" text="Description" />
+        </columns>
+      </TableView>
+      <Label layoutX="283.0" layoutY="42.0" text="Create Appointment for a crew">
+         <font>
+            <Font size="36.0" />
+         </font>
+      </Label>
+      <Label layoutX="81.0" layoutY="96.0" text="Patients list">
+         <font>
+            <Font size="18.0" />
+         </font>
+      </Label>
+      <Button layoutX="80.0" layoutY="492.0" mnemonicParsing="false" onAction="#backToDashboardButtonOnAction" text="Back">
+         <font>
+            <Font size="24.0" />
+         </font>
+      </Button>
+      <Button layoutX="645.0" layoutY="405.0" mnemonicParsing="false" onAction="#createAppointmentButtonOnAction" text="Create Appointment">
+         <font>
+            <Font size="18.0" />
+         </font>
+      </Button>
+      <ComboBox fx:id="patientIdComboBox" layoutX="325.0" layoutY="412.0" prefWidth="150.0" />
+      <Label layoutX="133.0" layoutY="411.0" text="Select Crew Member">
+         <font>
+            <Font size="18.0" />
+         </font>
+      </Label>
+      <ComboBox fx:id="statusComboBox" layoutX="482.0" layoutY="412.0" prefWidth="150.0" />
+      <Label layoutX="536.0" layoutY="378.0" text="Status">
+         <font>
+            <Font size="18.0" />
+         </font>
+      </Label>
+   </children>
 </AnchorPane>

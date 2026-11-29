@@ -50,7 +50,7 @@ public class aircraftAvailabilityStatusViewController
 
     @javafx.fxml.FXML
     public void initialize() throws IOException {
-        filterAircraftStatusCB.getItems().addAll("Ready", "In Use", "Under Maintenance", "Damaged");
+        filterAircraftStatusCB.getItems().addAll("Ready", "In Use", "Under Maintenance", "Damaged", "Not Ready");
         aircraftIdCol.setCellValueFactory(new PropertyValueFactory<>("aircraftId"));
         aircraftTypeCol.setCellValueFactory(new PropertyValueFactory<>("aircraftType"));
         aircraftStatusCol.setCellValueFactory(new PropertyValueFactory<>("aircraftStatus"));

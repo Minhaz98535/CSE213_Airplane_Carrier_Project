@@ -5,6 +5,7 @@ module com.example.cse213_airplane_carrier_project {
     requires java.desktop;
 
 
+
     opens NonUser to javafx.base;
     opens User to javafx.base;
     opens swapnil to javafx.fxml;

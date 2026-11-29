@@ -3,6 +3,7 @@ package swapnil;
 import NonUser.Aircraft;
 import NonUser.Flight;
 import NonUser.FlightSchedule;
+import NonUser.ScheduleMission;
 import User.Pilot;
 import com.example.airplane_carrier_project_cse213.Helper;
 import javafx.event.ActionEvent;
@@ -24,9 +25,9 @@ public class AssignPilotViewController
     @javafx.fxml.FXML
     private TableView <Aircraft> AircraftTableView;
     @javafx.fxml.FXML
-    private TableColumn <FlightSchedule, Integer> flightIdCol;
+    private TableColumn <ScheduleMission, Integer> flightIdCol;
     @javafx.fxml.FXML
-    private TableColumn <FlightSchedule, LocalDate> flightDateCol;
+    private TableColumn <ScheduleMission, LocalDate> flightDateCol;
     @javafx.fxml.FXML
     private TableColumn <Pilot,Integer> pilotIdCol;
     @javafx.fxml.FXML
@@ -34,14 +35,15 @@ public class AssignPilotViewController
     @javafx.fxml.FXML
     private ComboBox <Integer> selectAircraftIdCB;
     @javafx.fxml.FXML
-    private TableColumn <Aircraft, String> assignPilotSignNameCol;
+    private TableColumn <ScheduleMission, String> assignPilotSignNameCol;
     @javafx.fxml.FXML
     private TableColumn <Pilot, String> pilotAvailabilityCol;
     @javafx.fxml.FXML
-    private TableColumn <FlightSchedule, LocalDate> FlightTimeCol;
+    private TableColumn <ScheduleMission, LocalDate> FlightTimeCol;
 
     @javafx.fxml.FXML
     public void initialize() {
+
     }
 
     @javafx.fxml.FXML

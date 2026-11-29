@@ -1,9 +1,7 @@
 package swapnil;
 
-import NonUser.Flight;
-import NonUser.FlightSchedule;
-import NonUser.Mission;
-import NonUser.WeatherInfo;
+import NonUser.*;
+import User.Pilot;
 import com.example.airplane_carrier_project_cse213.AppendableObjectOutputStream;
 import com.example.airplane_carrier_project_cse213.Helper;
 import javafx.event.ActionEvent;
@@ -99,23 +97,6 @@ public class CreateFlightScheduleViewController
         return alerts;
     }
 
-    public void writeToBin(String binFile, Object u) throws IOException {
-        File f;
-        FileOutputStream fos;
-        ObjectOutputStream oos;
-        f = new File(binFile);
-        if(f.exists()){
-            fos = new FileOutputStream(f, true);
-            oos = new AppendableObjectOutputStream(fos);
-        }
-        else{
-            fos = new FileOutputStream(f);
-            oos = new ObjectOutputStream(fos);
-        }
-        oos.writeObject(u);
-        oos.close();
-    }
-
     @FXML
     public void initialize() throws IOException {
         ArrayList <Mission> missions = readMissions("missions.bin");
@@ -171,8 +152,12 @@ public class CreateFlightScheduleViewController
         FlightSchedule f = new FlightSchedule(
                 mission, id, time, status, date, isApproved, isPending
         );
-        writeToBin("flightSchedules.bin", f);
+        Helper.writeToBin("flightSchedules.bin", f);
 
+        ScheduleMission sm = new ScheduleMission(
+                mission.getMissionId(), id, -1, -1, mission.getMissionName(), "", time, mission.getMissionDate(), isApproved, isPending, "Flight Assigned"
+        );
+        Helper.writeToBin("scheduleMissions.bin", sm);
     }
 
     @FXML

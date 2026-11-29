@@ -48,4 +48,23 @@ public class WeatherInfo {
     public void setWindDirection(String windDirection) {
         this.windDirection = windDirection;
     }
+
+    public String getCondition() {
+        return condition;
+    }
+
+    public void setCondition(String condition) {
+        this.condition = condition;
+    }
+
+    @Override
+    public String toString() {
+        return "WeatherInfo{" +
+                "date=" + date +
+                ", temperature='" + temperature + '\'' +
+                ", windDirection='" + windDirection + '\'' +
+                ", condition='" + condition + '\'' +
+                '}';
+    }
+
 }

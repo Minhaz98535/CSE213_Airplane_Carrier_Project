@@ -2,7 +2,6 @@ package swapnil;
 
 import NonUser.Aircraft;
 import NonUser.FlightSchedule;
-import NonUser.Mission;
 import com.example.airplane_carrier_project_cse213.Helper;
 import javafx.event.ActionEvent;
 import javafx.scene.control.Label;
@@ -151,7 +150,7 @@ public class AirOperationsOfficerDashboardViewController
 
     @javafx.fxml.FXML
     public void assignAircraftPageBTN(ActionEvent actionEvent) throws IOException {
-        Helper.sceneSwitcher(actionEvent, "/com/example/airplane_carrier_project_cse213/swapnil/assignAircraft-view.fxml");
+        Helper.sceneSwitcher(actionEvent, "/com/example/airplane_carrier_project_cse213/swapnil/assignAircraftToFlight-view.fxml");
     }
 
     @javafx.fxml.FXML
