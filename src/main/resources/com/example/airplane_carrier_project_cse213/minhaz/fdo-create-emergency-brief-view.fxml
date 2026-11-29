@@ -24,28 +24,34 @@
             <Font size="24.0" />
          </font>
       </Button>
-      <TextArea fx:id="messageContentTextArea" layoutX="107.0" layoutY="226.0" prefHeight="246.0" prefWidth="520.0" />
+      <TextArea fx:id="messageContentTextArea" layoutX="107.0" layoutY="290.0" prefHeight="182.0" prefWidth="520.0" />
       <Label layoutX="-80.0" layoutY="6.0" text="Label" />
-      <Label layoutX="115.0" layoutY="192.0" text="Body">
+      <Label layoutX="108.0" layoutY="253.0" text="Body">
          <font>
             <Font size="18.0" />
          </font>
       </Label>
-      <ComboBox fx:id="urgencyLevelComboBox" layoutX="687.0" layoutY="240.0" prefWidth="150.0" />
-      <Label layoutX="699.0" layoutY="192.0" text="Ugency Level">
+      <ComboBox fx:id="urgencyLevelComboBox" layoutX="687.0" layoutY="218.0" prefWidth="150.0" />
+      <Label layoutX="709.0" layoutY="170.0" text="Ugency Level">
          <font>
             <Font size="18.0" />
          </font>
       </Label>
-      <Label layoutX="694.0" layoutY="349.0" text="Delivery Status">
+      <Label layoutX="704.0" layoutY="317.0" text="Delivery Status">
          <font>
             <Font size="18.0" />
          </font>
       </Label>
-      <Label fx:id="statusLabel" alignment="CENTER" layoutX="691.0" layoutY="392.0" prefHeight="60.0" prefWidth="143.0" style="-fx-background-color: lightblue;" text="Not Sent">
+      <Label fx:id="statusLabel" alignment="CENTER" layoutX="691.0" layoutY="369.0" prefHeight="60.0" prefWidth="143.0" style="-fx-background-color: lightblue;" text="Not Sent">
          <font>
             <Font size="24.0" />
          </font>
       </Label>
+      <Label layoutX="111.0" layoutY="157.0" text="Subject">
+         <font>
+            <Font size="18.0" />
+         </font>
+      </Label>
+      <TextArea fx:id="subjectTextArea" layoutX="107.0" layoutY="192.0" prefHeight="51.0" prefWidth="520.0" />
    </children>
 </AnchorPane>

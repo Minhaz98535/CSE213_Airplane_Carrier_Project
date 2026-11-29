@@ -25,6 +25,8 @@ public class FdoCreateEmergencyMessage
     private Label statusLabel;
     @javafx.fxml.FXML
     private Button sendButton;
+    @javafx.fxml.FXML
+    private TextArea subjectTextArea;
 
     public void writeToBin(String binFile, Object u) throws IOException {
         File f;
@@ -51,12 +53,13 @@ public class FdoCreateEmergencyMessage
     @javafx.fxml.FXML
     public void sendButtonOnAction(ActionEvent actionEvent) throws IOException {
 
+        String subject = subjectTextArea.getText();
         String messageContent = messageContentTextArea.getText();
         String urgencyLevel = urgencyLevelComboBox.getValue();
         LocalDate sendingDate = LocalDate.now();
 
         Message m = new Message(
-                "Flight Deck Officer", messageContent, urgencyLevel, "Received", sendingDate
+                subject, "Flight Deck Officer", messageContent, urgencyLevel, "Received", sendingDate
         );
         writeToBin("messages.bin", m);
         Alert a = new Alert(Alert.AlertType.CONFIRMATION);
