@@ -85,7 +85,7 @@ public class MloUpdateExistingItemsViewController
                 break;
             }
         }
-        rewriteBinFile("spareParts.bin", spareParts); // 3. Rewrite file once after updating
+        rewriteBinFile("spareParts.bin", spareParts);
         qtyLabel.setText(String.valueOf(newQty));
         newQtyTextField.clear();
 
