@@ -1,6 +1,7 @@
 package minhaz;
 
 import NonUser.Aircraft;
+import NonUser.FlightSchedule;
 import com.example.airplane_carrier_project_cse213.AppendableObjectOutputStream;
 import com.example.airplane_carrier_project_cse213.Helper;
 import javafx.event.ActionEvent;
@@ -13,6 +14,8 @@ import java.io.File;
 import java.io.FileOutputStream;
 import java.io.IOException;
 import java.io.ObjectOutputStream;
+import java.util.ArrayList;
+import java.util.Objects;
 
 public class MloLogAircraftIntoSystemViewController
 {
@@ -26,6 +29,7 @@ public class MloLogAircraftIntoSystemViewController
     private Button backToDashboardButton;
     @javafx.fxml.FXML
     private TextField nameTextField;
+
 
     public void writeToBin(String binFile, Object u) throws IOException {
         File f;
@@ -58,7 +62,7 @@ public class MloLogAircraftIntoSystemViewController
         Aircraft a = new Aircraft(
                 id, name, type, "Undecided"
         );
-        writeToBin("aircraft.bin", a);
+        writeToBin("unapprovedAircrafts.bin", a);
         Alert s = new Alert(Alert.AlertType.CONFIRMATION);
         s.setContentText("Aircraft Logged into System!");
         s.showAndWait();
