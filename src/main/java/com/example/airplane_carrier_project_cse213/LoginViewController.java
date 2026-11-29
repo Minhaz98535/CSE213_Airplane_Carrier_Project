@@ -65,28 +65,28 @@ public class LoginViewController
 
         Alert a = new Alert(Alert.AlertType.ERROR);
 
-//        if(userRole==null){
-//            a.setContentText("Select Your Role!");
-//            a.showAndWait();
-//            return;
-//        }
-//        if(userId.length()!=6 || !userId.matches("[0-9]{6}")){
-//            a.setContentText("Enter a valid 6 digit User ID!");
-//            a.showAndWait();
-//            return;
-//        }
-//        if(userPassword.isEmpty()){
-//            a.setContentText("Invalid Password");
-//            a.showAndWait();
-//            return;
-//        }
-//        for(User u : userDB){
-//            if(u.getRole().equals(userRole) && u.getUserId() == (Integer.parseInt(userId)) && u.getPassword().equals(userPassword)){
-//                isValid = true;
-//                break;
-//            }
-//        }
-        isValid =true;
+        if(userRole==null){
+            a.setContentText("Select Your Role!");
+            a.showAndWait();
+            return;
+        }
+        if(userId.length()!=6 || !userId.matches("[0-9]{6}")){
+            a.setContentText("Enter a valid 6 digit User ID!");
+            a.showAndWait();
+            return;
+        }
+        if(userPassword.isEmpty()){
+            a.setContentText("Invalid Password");
+            a.showAndWait();
+            return;
+        }
+        for(User u : userDB){
+            if(u.getRole().equals(userRole) && u.getUserId() == (Integer.parseInt(userId)) && u.getPassword().equals(userPassword)){
+                isValid = true;
+                break;
+            }
+        }
+
 
         Alert s = new Alert(Alert.AlertType.INFORMATION);
         if(isValid){
