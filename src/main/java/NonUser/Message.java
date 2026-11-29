@@ -4,13 +4,15 @@ import java.io.Serializable;
 import java.time.LocalDate;
 
 public class Message implements Serializable {
+    private String subject;
     private String sender;
     private String messageContent;
     private String urgencyLevel;
     private String deliveryStatus;
     private LocalDate sentDate;
 
-    public Message(String sender, String messageContent, String urgencyLevel, String deliveryStatus, LocalDate sentDate) {
+    public Message(String subject, String sender, String messageContent, String urgencyLevel, String deliveryStatus, LocalDate sentDate) {
+        this.subject = subject;
         this.sender= sender;
         this.messageContent = messageContent;
         this.urgencyLevel = urgencyLevel;
@@ -44,6 +46,14 @@ public class Message implements Serializable {
 
     public void setUrgencyLevel(String urgencyLevel) {
         this.urgencyLevel = urgencyLevel;
+    }
+
+    public String getSubject() {
+        return subject;
+    }
+
+    public void setSubject(String subject) {
+        this.subject = subject;
     }
 }
 
