@@ -1,6 +1,5 @@
 package minhaz;
 
-import NonUser.NavigationReport;
 import NonUser.PatientCase;
 import com.example.airplane_carrier_project_cse213.Helper;
 import javafx.event.ActionEvent;
@@ -48,7 +47,6 @@ public class FdoViewFitnessReportViewController
             }
         }catch (EOFException | ClassNotFoundException e){
         }
-
         ois.close();
         return patientCaseArrayList;
     }
@@ -64,8 +62,6 @@ public class FdoViewFitnessReportViewController
 
         ArrayList<PatientCase> patientCaseArrayList = readPatientCases("patients.bin");
         fitnessTableView.getItems().addAll(patientCaseArrayList);
-
-
     }
 
     @javafx.fxml.FXML

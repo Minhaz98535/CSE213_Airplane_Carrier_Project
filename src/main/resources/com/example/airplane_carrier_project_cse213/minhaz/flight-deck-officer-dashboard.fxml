@@ -60,11 +60,6 @@
                 <Font name="Arial Bold" size="14.0" />
             </font>
         </Button>
-        <Button fx:id="authoriseResupplyViewButton" alignment="CENTER" layoutX="7.0" layoutY="432.0" mnemonicParsing="false" onAction="#authoriseResupplyViewButtonOnAction" prefHeight="37.0" prefWidth="242.0" text="Authorise Resupply">
-            <font>
-                <Font name="Arial" size="19.0" />
-            </font>
-        </Button>
         <VBox layoutX="302.0" layoutY="144.0" prefHeight="110.0" prefWidth="646.0" style="-fx-background-color: lightblue;">
             <children>
                 <Label alignment="CENTER" prefHeight="43.0" prefWidth="649.0" text="Aircraft Ready">
@@ -103,7 +98,7 @@
                 </Label>
             </children>
         </VBox>
-        <Button fx:id="navigationSceneButton1" alignment="CENTER" layoutX="7.0" layoutY="482.0" mnemonicParsing="false" onAction="#navigationSceneButtonOnAction" prefHeight="37.0" prefWidth="242.0" text="Navigation Report">
+        <Button fx:id="navigationSceneButton" alignment="CENTER" layoutX="7.0" layoutY="432.0" mnemonicParsing="false" onAction="#navigationSceneButtonOnAction" prefHeight="37.0" prefWidth="242.0" text="Navigation Report">
             <font>
                 <Font name="Arial" size="19.0" />
             </font>
