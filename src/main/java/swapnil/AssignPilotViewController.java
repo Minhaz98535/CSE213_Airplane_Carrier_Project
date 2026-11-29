@@ -10,9 +10,11 @@ import javafx.event.ActionEvent;
 import javafx.scene.control.ComboBox;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
+import javafx.scene.control.cell.PropertyValueFactory;
 
-import java.io.IOException;
+import java.io.*;
 import java.time.LocalDate;
+import java.util.ArrayList;
 
 public class AssignPilotViewController
 {
@@ -41,8 +43,65 @@ public class AssignPilotViewController
     @javafx.fxml.FXML
     private TableColumn <ScheduleMission, LocalDate> FlightTimeCol;
 
+    public ArrayList<ScheduleMission> readScheduleMissions(String binFile) throws IOException {
+        ArrayList <ScheduleMission> alerts = new ArrayList<ScheduleMission>();
+        File f;
+        FileInputStream fis;
+        ObjectInputStream ois;
+        f = new File(binFile);
+        if (!f.exists() || f.length() == 0) {
+            return alerts;
+        }
+        fis = new FileInputStream(f);
+        ois = new ObjectInputStream(fis);
+        ScheduleMission m;
+        try{
+            while(true){
+                m = (ScheduleMission) ois.readObject();
+                alerts.add(m);
+            }
+        }catch (EOFException | ClassNotFoundException e){
+        }
+
+        ois.close();
+        return alerts;
+    }
+
+    public ArrayList<Pilot> readPilots(String binFile) throws IOException {
+        ArrayList <Pilot> alerts = new ArrayList<Pilot>();
+        File f;
+        FileInputStream fis;
+        ObjectInputStream ois;
+        f = new File(binFile);
+        if (!f.exists() || f.length() == 0) {
+            return alerts;
+        }
+        fis = new FileInputStream(f);
+        ois = new ObjectInputStream(fis);
+        Pilot m;
+        try{
+            while(true){
+                m = (Pilot) ois.readObject();
+                alerts.add(m);
+            }
+        }catch (EOFException | ClassNotFoundException e){
+        }
+
+        ois.close();
+        return alerts;
+    }
+
     @javafx.fxml.FXML
     public void initialize() {
+        aircraftIdCol.setCellValueFactory(new PropertyValueFactory<>("aircraftID"));
+        flightIdCol.setCellValueFactory(new PropertyValueFactory<>("flightID"));
+        flightDateCol.setCellValueFactory(new PropertyValueFactory<>("missionDate"));
+        assignPilotSignNameCol.setCellValueFactory(new PropertyValueFactory<>("pilotName"));
+
+        pilotIdCol.setCellValueFactory(new PropertyValueFactory<>("pilotName"));
+        signNameCol.setCellValueFactory(new PropertyValueFactory<>("pilotSignName"));
+        pilotAvailabilityCol.setCellValueFactory(new PropertyValueFactory<>("pilotAvailabaility"));
+
 
     }
 

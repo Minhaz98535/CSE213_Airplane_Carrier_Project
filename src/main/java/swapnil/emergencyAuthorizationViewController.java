@@ -96,6 +96,9 @@ public class emergencyAuthorizationViewController
 
         EmergencyAlertTableView.getItems().clear();
         EmergencyAlertTableView.getItems().addAll(alerts);
+        Alert a= new Alert(Alert.AlertType.CONFIRMATION);
+        a.setContentText("Are you Sure?");
+        a.showAndWait();
     }
 
     @javafx.fxml.FXML
@@ -129,5 +132,8 @@ public class emergencyAuthorizationViewController
 
         EmergencyAlertTableView.getItems().clear();
         EmergencyAlertTableView.getItems().addAll(alerts);
+        Alert a= new Alert(Alert.AlertType.CONFIRMATION);
+        a.setContentText("Are you Sure?");
+        a.showAndWait();
     }
 }

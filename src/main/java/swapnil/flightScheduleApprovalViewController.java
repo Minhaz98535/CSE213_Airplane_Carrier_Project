@@ -3,10 +3,7 @@ package swapnil;
 import NonUser.*;
 import com.example.airplane_carrier_project_cse213.Helper;
 import javafx.event.ActionEvent;
-import javafx.scene.control.CheckBox;
-import javafx.scene.control.ComboBox;
-import javafx.scene.control.TableColumn;
-import javafx.scene.control.TableView;
+import javafx.scene.control.*;
 import javafx.scene.control.cell.PropertyValueFactory;
 
 import java.io.*;
@@ -122,6 +119,7 @@ public class flightScheduleApprovalViewController
             if(f.getFlightId()==selectFlightIdCB.getValue()){
                 f.setApproved(false);
                 f.setPending(false);
+                f.setFlightStatus("Rejected");
                 break;
             }
         }
@@ -130,7 +128,7 @@ public class flightScheduleApprovalViewController
         for(ScheduleMission f : scFlights){
             if(f.getFlightID()==selectFlightIdCB.getValue()){
                 f.setFlightApproved(false);
-                f.setFlightApproved(false);
+                f.setFlightPending(false);
                 break;
             }
         }
@@ -140,6 +138,9 @@ public class flightScheduleApprovalViewController
 
         FlightScheduleTableView.getItems().clear();
         FlightScheduleTableView.getItems().addAll(scFlights);
+        Alert a= new Alert(Alert.AlertType.CONFIRMATION);
+        a.setContentText("Are you Sure?");
+        a.showAndWait();
     }
 
     @javafx.fxml.FXML
@@ -169,6 +170,7 @@ public class flightScheduleApprovalViewController
             if(f.getFlightId()==selectFlightIdCB.getValue()){
                 f.setApproved(true);
                 f.setPending(false);
+                f.setFlightStatus("Approved");
                 break;
             }
         }
@@ -179,7 +181,7 @@ public class flightScheduleApprovalViewController
         for(ScheduleMission f : scFlights){
             if(f.getFlightID()==selectFlightIdCB.getValue()){
                 f.setFlightApproved(true);
-                f.setFlightApproved(false);
+                f.setFlightPending(false);
                 break;
             }
         }
@@ -189,5 +191,8 @@ public class flightScheduleApprovalViewController
 
         FlightScheduleTableView.getItems().clear();
         FlightScheduleTableView.getItems().addAll(scFlights);
+        Alert a= new Alert(Alert.AlertType.CONFIRMATION);
+        a.setContentText("Are you Sure?");
+        a.showAndWait();
     }
 }

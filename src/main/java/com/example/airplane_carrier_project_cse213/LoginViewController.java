@@ -64,7 +64,6 @@ public class LoginViewController
         boolean isValid = false;
 
         Alert a = new Alert(Alert.AlertType.ERROR);
-//        -------------- Validation ------------
 
 //        if(userRole==null){
 //            a.setContentText("Select Your Role!");
@@ -91,8 +90,6 @@ public class LoginViewController
 
         Alert s = new Alert(Alert.AlertType.INFORMATION);
         if(isValid){
-//            s.setContentText("Login Successful!!!");
-//            s.showAndWait();
             if(userRole.equals("Aircraft Carrier Captain")){
                 Helper.sceneSwitcher(actionEvent,"/com/example/airplane_carrier_project_cse213/swapnil/carrierCaptainDashboard-view.fxml");
             }
@@ -113,6 +110,7 @@ public class LoginViewController
             }
             else if(userRole.equals("Carrier navigation officer")){
                 Helper.sceneSwitcher(actionEvent,"/com/example/airplane_carrier_project_cse213/sifat7175/carrierNavigationDashboard.fxml");
+
             }
             else if(userRole.equals("Medical Officer")){
                 Helper.sceneSwitcher(actionEvent,"/com/example/airplane_carrier_project_cse213/sifat7175/medicalofficerDashboard.fxml");
