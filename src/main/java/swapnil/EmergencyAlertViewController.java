@@ -66,23 +66,6 @@ public class EmergencyAlertViewController
         oos.close();
     }
 
-    public void writeToBin(String binFile, Object u) throws IOException {
-        File f;
-        FileOutputStream fos;
-        ObjectOutputStream oos;
-        f = new File(binFile);
-        if(f.exists()){
-            fos = new FileOutputStream(f, true);
-            oos = new AppendableObjectOutputStream(fos);
-        }
-        else{
-            fos = new FileOutputStream(f);
-            oos = new ObjectOutputStream(fos);
-        }
-        oos.writeObject(u);
-        oos.close();
-    }
-
     public ArrayList<IncidentReport> readIncidentReports(String binFile) throws IOException {
         ArrayList <IncidentReport> reports = new ArrayList<IncidentReport>();
         File f;
@@ -151,7 +134,7 @@ public class EmergencyAlertViewController
         EmergencyAlert a = new EmergencyAlert(
           id, alertType, alertSeverity, alertDescription, actionTakenRequest, alertDate, actionApproved
         );
-        writeToBin("emergencyAlerts.bin", a);
+        Helper.writeToBin("emergencyAlerts.bin", a);
 
     }
 }
