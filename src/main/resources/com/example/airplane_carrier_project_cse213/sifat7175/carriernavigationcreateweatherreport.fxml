@@ -1,7 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
 <?import javafx.scene.control.Button?>
+<?import javafx.scene.control.DatePicker?>
 <?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TextArea?>
+<?import javafx.scene.control.TextField?>
 <?import javafx.scene.layout.AnchorPane?>
 <?import javafx.scene.shape.Line?>
 <?import javafx.scene.text.Font?>
@@ -25,5 +28,24 @@
                 <Font name="System Bold" size="26.0" />
             </font>
         </Button>
+      <Text layoutX="36.0" layoutY="101.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Create Weather Report">
+         <font>
+            <Font name="System Bold" size="19.0" />
+         </font>
+      </Text>
+      <DatePicker fx:id="reportdateDatePicker" layoutX="29.0" layoutY="127.0" promptText="Report date" />
+      <TextField fx:id="timeTF" layoutX="261.0" layoutY="127.0" promptText="Time" />
+      <TextField fx:id="waveheightTF" layoutX="446.0" layoutY="127.0" promptText="Wave height (m)" />
+      <TextField fx:id="windspeedTF" layoutX="629.0" layoutY="127.0" promptText="Wind speed (kn)" />
+      <TextField fx:id="winddirectionTF" layoutX="806.0" layoutY="127.0" promptText="Wind direction" />
+      <TextField fx:id="weatherconditionTF" layoutX="29.0" layoutY="195.0" promptText="Weather condition" />
+      <TextField fx:id="airtemperatureTF" layoutX="262.0" layoutY="195.0" promptText="Air temperature (°C)" />
+      <TextField fx:id="seatemperatureTF" layoutX="447.0" layoutY="195.0" promptText="Sea temperature (°C)" />
+      <TextArea fx:id="descriptionOAC" layoutX="54.0" layoutY="251.0" prefHeight="200.0" prefWidth="970.0" promptText="Description" />
+      <Button layoutX="421.0" layoutY="476.0" mnemonicParsing="false" onAction="#submitbuttonOAC" style="-fx-background-color: lightblue;" text="Submit">
+         <font>
+            <Font name="System Bold" size="15.0" />
+         </font>
+      </Button>
     </children>
 </AnchorPane>

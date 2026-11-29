@@ -5,7 +5,6 @@
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.control.TableColumn?>
 <?import javafx.scene.control.TableView?>
-<?import javafx.scene.control.TextArea?>
 <?import javafx.scene.layout.AnchorPane?>
 <?import javafx.scene.shape.Line?>
 <?import javafx.scene.text.Font?>
@@ -49,29 +48,23 @@
             </font>
         </Text>
         <ComboBox fx:id="selectReportIdCB" layoutX="671.0" layoutY="399.0" prefHeight="36.0" prefWidth="185.0" />
-        <Button layoutX="876.0" layoutY="401.0" mnemonicParsing="false" onAction="#getDescriptionByReportIdBTN" prefHeight="31.0" prefWidth="133.0" text="Get Description">
+        <Text layoutX="641.0" layoutY="384.0" strokeType="OUTSIDE" strokeWidth="0.0" style="-fx-font-style: red\;" text="Details Report" textAlignment="CENTER" wrappingWidth="207.00812955080266">
             <font>
-                <Font size="16.0" />
-            </font>
-        </Button>
-        <Text layoutX="703.0" layoutY="379.0" strokeType="OUTSIDE" strokeWidth="0.0" style="-fx-font-style: red\;" text="Details Report" textAlignment="CENTER" wrappingWidth="207.00812955080266">
-            <font>
-                <Font name="Times New Roman Bold Italic" size="21.0" />
+                <Font name="Times New Roman Bold" size="17.0" />
             </font>
         </Text>
         <Text layoutX="199.0" layoutY="384.0" strokeType="OUTSIDE" strokeWidth="0.0" style="-fx-font-style: red\;" text="Filter Report" textAlignment="CENTER" wrappingWidth="207.00812955080266">
             <font>
-                <Font name="Times New Roman Bold Italic" size="21.0" />
+                <Font name="Times New Roman Bold" size="21.0" />
             </font>
         </Text>
-        <TextArea fx:id="showDescriptionTA" layoutX="557.0" layoutY="449.0" prefHeight="138.0" prefWidth="453.0" />
         <Text layoutX="57.0" layoutY="431.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Filter by Damage">
             <font>
                 <Font size="15.0" />
             </font>
         </Text>
         <ComboBox fx:id="filterDamageCB" layoutX="213.0" layoutY="412.0" prefHeight="36.0" prefWidth="185.0" />
-        <Button layoutX="232.0" layoutY="472.0" mnemonicParsing="false" onAction="#filterReportByDamageBTN" prefHeight="43.0" prefWidth="137.0" text="Filter Report">
+        <Button layoutX="425.0" layoutY="469.0" mnemonicParsing="false" onAction="#filterReportByDamageBTN" prefHeight="43.0" prefWidth="137.0" text="Filter Report">
             <font>
                 <Font size="16.0" />
             </font>
