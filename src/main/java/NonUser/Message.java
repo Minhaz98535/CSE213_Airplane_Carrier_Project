@@ -4,13 +4,13 @@ import java.io.Serializable;
 import java.time.LocalDate;
 
 public class Message implements Serializable {
-    private int id;
+    private final int id;
     private String subject;
-    private String sender;
+    private final String sender;
     private String messageContent;
     private String urgencyLevel;
     private String deliveryStatus;
-    private LocalDate sentDate;
+    private final LocalDate sentDate;
 
 
     public Message(int id, String subject, String sender, String messageContent, String urgencyLevel, String deliveryStatus, LocalDate sentDate) {

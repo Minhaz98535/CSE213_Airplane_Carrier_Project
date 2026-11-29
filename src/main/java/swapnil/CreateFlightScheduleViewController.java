@@ -155,7 +155,7 @@ public class CreateFlightScheduleViewController
         Helper.writeToBin("flightSchedules.bin", f);
 
         ScheduleMission sm = new ScheduleMission(
-                mission.getMissionId(), id, -1, -1, mission.getMissionName(), "", time, mission.getMissionDate(), isApproved, isPending
+                mission.getMissionId(), id, -1, -1, mission.getMissionName(), "", time, mission.getMissionDate(), isApproved, isPending, "Flight Assigned"
         );
         Helper.writeToBin("scheduleMissions.bin", sm);
     }
