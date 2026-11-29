@@ -20,10 +20,6 @@ public class MaintenanceEngineer {
         this.employeeId = employeeId;
     }
 
-    public String getSpecialization() {
-        return specialization;
-    }
-
     public void setSpecialization(String specialization) {
         this.specialization = specialization;
     }

@@ -1,47 +1,51 @@
+
 package NonUser;
 
-public class FlightReport {
-    private String reportId;
-    private String departureTime;
-    private String arrivalTime;
-    private String observations;
+import java.io.Serializable;
+import java.time.LocalDate;
 
-    public FlightReport(String arrivalTime, String departureTime, String observations, String reportId) {
-        this.arrivalTime = arrivalTime;
-        this.departureTime = departureTime;
-        this.observations = observations;
-        this.reportId = reportId;
+public class FlightReport implements Serializable {
+
+    private static final long serialVersionUID = 1L;
+
+    private String aircraftId;
+    private String severity;
+    private String category;
+    private String problem;
+    private String observation;
+
+    public FlightReport(String aircraftId, LocalDate severity,
+                        String category, String problem,
+                        String observation) {
+
+        this.aircraftId = aircraftId;
+        this.severity = severity;
+        this.category = category;
+        this.problem = problem;
+        this.observation = observation;
     }
 
-    public String getArrivalTime() {
-        return arrivalTime;
+    public String getAircraftId() {
+        return aircraftId;
     }
 
-    public void setArrivalTime(String arrivalTime) {
-        this.arrivalTime = arrivalTime;
+    public String getSeverity() {
+        return severity;
     }
 
-    public String getDepartureTime() {
-        return departureTime;
+    public String getCategory() {
+        return category;
     }
 
-    public void setDepartureTime(String departureTime) {
-        this.departureTime = departureTime;
+    public String getProblem() {
+        return problem;
     }
 
-    public String getObservations() {
-        return observations;
+    public String getObservation() {
+        return observation;
     }
 
-    public void setObservations(String observations) {
-        this.observations = observations;
-    }
-
-    public String getReportId() {
-        return reportId;
-    }
-
-    public void setReportId(String reportId) {
-        this.reportId = reportId;
+    public LocalDate getFlightDate() {
+        return null;
     }
 }
