@@ -33,7 +33,7 @@
       </Text>
       <Label fx:id="currentpositionlabel" layoutX="109.0" layoutY="128.0" text="....">
          <font>
-            <Font name="System Bold" size="27.0" />
+            <Font name="System Bold" size="16.0" />
          </font>
       </Label>
       <TextField fx:id="enterdestinationTF" layoutX="355.0" layoutY="100.0" prefHeight="26.0" prefWidth="178.0" promptText="Enter Destination">
@@ -72,12 +72,12 @@
       <Label layoutX="816.0" layoutY="470.0" />
       <Label fx:id="speedlabel" layoutX="694.0" layoutY="183.0" prefHeight="18.0" prefWidth="166.0" text="Speed">
          <font>
-            <Font name="System Bold" size="23.0" />
+            <Font name="System Bold" size="15.0" />
          </font>
       </Label>
       <Label fx:id="statuslabel" layoutX="694.0" layoutY="107.0" prefHeight="39.0" prefWidth="274.0" text="Status">
          <font>
-            <Font name="System Bold" size="27.0" />
+            <Font name="System Bold" size="19.0" />
          </font>
       </Label>
       <Label fx:id="windlabel" layoutX="700.0" layoutY="377.0" text="...">
