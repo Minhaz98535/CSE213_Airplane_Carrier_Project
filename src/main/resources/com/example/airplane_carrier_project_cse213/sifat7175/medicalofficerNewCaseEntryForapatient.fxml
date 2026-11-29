@@ -44,7 +44,7 @@
       <TextField fx:id="departmentTF" layoutX="472.0" layoutY="152.0" promptText="Department" />
       <TextField fx:id="diseaseTF" layoutX="668.0" layoutY="152.0" promptText="Disease" />
       <TextField fx:id="statusTF" layoutX="845.0" layoutY="152.0" promptText="Status" />
-      <CheckBox fx:id="isolationchecknox" layoutX="296.0" layoutY="224.0" mnemonicParsing="false" text="Isolation" />
+      <CheckBox fx:id="isolationcheckbox" layoutX="296.0" layoutY="224.0" mnemonicParsing="false" text="Isolation" />
       <DatePicker fx:id="dateDatepicker" layoutX="458.0" layoutY="220.0" promptText="Date" />
       <TextArea fx:id="descriptionTextArea" layoutX="45.0" layoutY="268.0" prefHeight="200.0" prefWidth="867.0" promptText="Description">
          <font>

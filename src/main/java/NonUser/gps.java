@@ -53,13 +53,13 @@ public class gps implements Serializable {
         Random rand = new Random();
         this.latitude += (rand.nextDouble() - 0.5) * 0.05;
         this.longitude += (rand.nextDouble() - 0.5) * 0.05;
-        this.speed = 18.0 + rand.nextInt(10); // ১৮ থেকে ২৭ Knots এর মধ্যে স্পিড দেখাবে
+        this.speed = 18.0 + rand.nextInt(10);
     }
 
     public static String calculateDummyRoute(String destination) {
         Random rand = new Random();
-        int distance = 120 + rand.nextInt(400); // ডামি দূরত্ব (km)
-        int windSpeed = 10 + rand.nextInt(25);  // ডামি বাতাসের গতি (Knots)
+        int distance = 120 + rand.nextInt(400);
+        int windSpeed = 10 + rand.nextInt(25);
         String waypoint = String.format("%.2f° N, %.2f° E", 20.5 + rand.nextDouble(), 90.5 + rand.nextDouble());
 
         return distance + " km|" + waypoint + "|" + windSpeed + " Knots";
@@ -76,4 +76,30 @@ public class gps implements Serializable {
     public static double routeDistance = 300;
     public static String destinationWaypoint = "Marshal Point";
     public static String currentGpsPosition = "21° 18.4' N";
+    // অন্য ফিল্ডগুলোর নিচে এই ৩টি ফিল্ড যোগ করো
+    private String route;
+    private String position;
+    private String type;
+
+    // এই ৩টি Getter মেথড যোগ করো
+    public String getRoute() { return route; }
+    public String getPosition() { return position; }
+    public String getType() { return type; }
+    public gps(String route, String position, String vesselName, double range, String heading, String riskLevel, String type) {
+        this.route = route;
+        this.position = position;
+        this.vesselName = vesselName;
+        this.range = range;
+        this.heading = heading;
+        this.riskLevel = riskLevel;
+        this.type = type;
+    }
+
+    public static ArrayList<gps> getDummyHazardsAhead() {
+        ArrayList<gps> list = new ArrayList<>();
+        list.add(new gps("Route-A1", "21.45° N, 91.98° E", "MV Bengal Star", 4.5, "045° NE", "High Risk", "Cargo Vessel"));
+        list.add(new gps("Route-A1", "21.48° N, 92.01° E", "Coral Reef Zone B", 2.1, "010° N", "Critical", "Shallow Reef"));
+        list.add(new gps("Route-B2", "21.50° N, 91.95° E", "FV Sea Hunter", 7.8, "320° NW", "Low Risk", "Fishing Boat"));
+        return list;
+    }
 }

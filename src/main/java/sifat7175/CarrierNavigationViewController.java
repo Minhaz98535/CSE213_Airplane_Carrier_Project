@@ -18,7 +18,6 @@ public class CarrierNavigationViewController {
     @FXML private TableColumn<gps, String> riskstatusTableCollumn;
     @FXML private TableColumn<gps, String> vesselidTableCollumn;
     @FXML private TableView<gps> nearbyvesseltraficTableView;
-    @FXML private Label vesselLable;
 
     @FXML
     public void initialize() {
@@ -34,9 +33,6 @@ public class CarrierNavigationViewController {
         ArrayList<gps> vessels = gps.getDummyNearbyVessels();
         nearbyvesseltraficTableView.getItems().addAll(vessels);
 
-        if (vesselLable != null) {
-            vesselLable.setText("Total Nearby Vessels: " + vessels.size());
-        }
     }
 
     @FXML
@@ -44,7 +40,6 @@ public class CarrierNavigationViewController {
         loadVessels();
     }
 
-    // --- বাম পাশের নেভিগেশন মেনুর সব বাটন ---
 
     @FXML
     public void dashboardOnAction(ActionEvent actionEvent) {
