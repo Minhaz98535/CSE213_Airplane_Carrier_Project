@@ -112,10 +112,10 @@ public class LoginViewController
                 Helper.sceneSwitcher(actionEvent,"/com/example/airplane_carrier_project_cse213/minhaz/maintenance-logistics-officer-dashboard-view.fxml");
             }
             else if(userRole.equals("Carrier navigation officer")){
-
+                Helper.sceneSwitcher(actionEvent,"/com/example/airplane_carrier_project_cse213/sifat7175/carrierNavigationDashboard.fxml");
             }
             else if(userRole.equals("Medical Officer")){
-
+                Helper.sceneSwitcher(actionEvent,"/com/example/airplane_carrier_project_cse213/sifat7175/medicalofficerDashboard.fxml");
             }
         }
         else{

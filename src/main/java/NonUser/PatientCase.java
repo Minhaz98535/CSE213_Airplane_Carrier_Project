@@ -32,4 +32,14 @@ public class PatientCase implements Serializable {
     public boolean isIsolation() { return isolation; }
     public LocalDate getDate() { return date; }
     public String getDescription() { return description; }
+
+    private int count;
+
+    public int getCount() {
+        return count;
+    }
+
+    public void setCount(int count) {
+        this.count = count;
+    }
 }

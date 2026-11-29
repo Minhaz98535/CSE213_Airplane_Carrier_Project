@@ -1,51 +1,55 @@
 package sifat7175;
 
+import NonUser.PatientCase;
+import com.example.airplane_carrier_project_cse213.Helper;
 import javafx.event.ActionEvent;
-import javafx.scene.control.ComboBox;
-import javafx.scene.control.Label;
+import javafx.fxml.FXML;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
+import javafx.scene.control.cell.PropertyValueFactory;
 
-public class MedicalOfficerCaseListViewController
-{
-    @javafx.fxml.FXML
-    private TableColumn priorityTC;
-    @javafx.fxml.FXML
-    private ComboBox filtercasetypeCMB;
-    @javafx.fxml.FXML
-    private TableColumn appointmentdateTC;
-    @javafx.fxml.FXML
-    private TableView caselistTV;
-    @javafx.fxml.FXML
-    private TableColumn patientnameTC;
-    @javafx.fxml.FXML
-    private TableColumn departmentTC;
-    @javafx.fxml.FXML
-    private TableColumn assignedstuffTC;
-    @javafx.fxml.FXML
-    private ComboBox filterdepartmentCMB;
-    @javafx.fxml.FXML
-    private TableColumn caseidTC;
-    @javafx.fxml.FXML
-    private ComboBox filteralldatesCMB;
-    @javafx.fxml.FXML
-    private TableColumn casetypeTC;
-    @javafx.fxml.FXML
-    private ComboBox filterstatusCMB;
-    @javafx.fxml.FXML
-    private Label emergencylable;
-    @javafx.fxml.FXML
-    private ComboBox filterpriorityCNB;
+import java.io.*;
+import java.util.ArrayList;
+import java.util.Collections;
 
-    @javafx.fxml.FXML
+public class MedicalOfficerCaseListViewController {
+
+    @FXML private TableColumn<PatientCase, String> diseaseTC;
+    @FXML private TableView<PatientCase> caselistTC;
+    @FXML private TableColumn<PatientCase, Integer> countTC;
+
+    @FXML
     public void initialize() {
+        diseaseTC.setCellValueFactory(new PropertyValueFactory<>("disease"));
+        countTC.setCellValueFactory(new PropertyValueFactory<>("count"));
     }
 
-    @javafx.fxml.FXML
-    public void backOnActionButton(ActionEvent actionEvent) {
+    @FXML
+    public void countbuttonbuttonOAC(ActionEvent actionEvent) {
+        caselistTC.getItems().clear();
+        ArrayList<String> allDiseases = new ArrayList<>();
+        ArrayList<PatientCase> allPatients = new ArrayList<>();
+
+        try (ObjectInputStream ois = new ObjectInputStream(new FileInputStream("patient_cases.bin"))) {
+            while (true) {
+                PatientCase pc = (PatientCase) ois.readObject();
+                allPatients.add(pc);
+                allDiseases.add(pc.getDisease());
+            }
+        } catch (Exception ignored) {}
+
+        ArrayList<String> added = new ArrayList<>();
+        for (PatientCase pc : allPatients) {
+            if (!added.contains(pc.getDisease())) {
+                pc.setCount(Collections.frequency(allDiseases, pc.getDisease()));
+                caselistTC.getItems().add(pc);
+                added.add(pc.getDisease());
+            }
+        }
     }
 
-    @javafx.fxml.FXML
-    public void filterbuttonOAC(ActionEvent actionEvent) {
+    @FXML
+    public void backOnActionButton(ActionEvent actionEvent) throws IOException {
+        Helper.sceneSwitcher(actionEvent, "/com/example/airplane_carrier_project_cse213/sifat7175/medicalofficerDashboard.fxml");
     }
 }

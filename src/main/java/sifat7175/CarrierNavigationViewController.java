@@ -70,12 +70,12 @@ public class CarrierNavigationViewController {
 
     @FXML
     public void chartoverlaysOnAction(ActionEvent actionEvent) throws IOException {
-        Helper.sceneSwitcher(actionEvent, "/com/example/airplane_carrier_project_cse213/sifat7175/carrierNavigationViewingNavigationHazardAlert.fxml");
+        Helper.sceneSwitcher(actionEvent, "/com/example/airplane_carrier_project_cse213/sifat7175/carrierNavigationViewingNavigationHazardAhead.fxml");
     }
 
     @FXML
     public void windOnAction(ActionEvent actionEvent) throws IOException {
-        Helper.sceneSwitcher(actionEvent, "/com/example/airplane_carrier_project_cse213/sifat7175/carrierNavigationWindSpeedDirection.fxml");
+        Helper.sceneSwitcher(actionEvent, "/com/example/airplane_carrier_project_cse213/sifat7175/carriernavigationWindSpeedandDirection.fxml");
     }
 
     @FXML
