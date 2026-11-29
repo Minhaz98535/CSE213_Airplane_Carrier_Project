@@ -1,112 +1,120 @@
 package sifat7175;
 
+import NonUser.PatientCase;
+import com.example.airplane_carrier_project_cse213.Helper;
 import javafx.event.ActionEvent;
+import javafx.fxml.FXML;
 import javafx.scene.control.Label;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
+import javafx.scene.control.cell.PropertyValueFactory;
 
-public class MedicalOfficerViewController
-{
-    @javafx.fxml.FXML
-    private Label vesselLable;
-    @javafx.fxml.FXML
-    private TableColumn vesselidTableCollumn;
-    @javafx.fxml.FXML
-    private TableColumn crewnameTC;
-    @javafx.fxml.FXML
-    private Label pendingpilotfitnesstestlable;
-    @javafx.fxml.FXML
-    private Label medicalsupplystatuslable;
-    @javafx.fxml.FXML
-    private TableView crewidTC;
-    @javafx.fxml.FXML
+import java.io.EOFException;
+import java.io.File;
+import java.io.FileInputStream;
+import java.io.IOException;
+import java.io.ObjectInputStream;
+
+public class MedicalOfficerViewController {
+
+    @FXML
+    private TableColumn<PatientCase, String> crewnameTC;
+    @FXML
     private Label emergencynotificationlable;
-    @javafx.fxml.FXML
-    private Label activepatientlable;
-    @javafx.fxml.FXML
-    private TableColumn risklevelTC;
+    @FXML
+    private TableColumn<PatientCase, String> risklevelTC;
+    @FXML
+    private TableColumn<PatientCase, String> crewidTC;
+    @FXML
+    private TableView<PatientCase> currentpatienttableview;
 
-    @javafx.fxml.FXML
+    @FXML
     public void initialize() {
+        crewidTC.setCellValueFactory(new PropertyValueFactory<>("id"));
+        crewnameTC.setCellValueFactory(new PropertyValueFactory<>("name"));
+        risklevelTC.setCellValueFactory(new PropertyValueFactory<>("status"));
+
+        loadPatientData();
     }
 
-    @Deprecated
-    public void trackingnearbyvesselsOnAction(ActionEvent actionEvent) {
-    }
-
-    @Deprecated
-    public void contactcaptainOnAction(ActionEvent actionEvent) {
-    }
-
-    @Deprecated
-    public void windOnAction(ActionEvent actionEvent) {
-    }
-
-    @javafx.fxml.FXML
-    public void dashboardOnAction(ActionEvent actionEvent) {
-    }
-
-    @Deprecated
-    public void loadnearbyvesselOnActionButton(ActionEvent actionEvent) {
-    }
-
-    @Deprecated
-    public void incidentreportOnAction(ActionEvent actionEvent) {
-    }
-
-    @Deprecated
-    public void createrouteOnAction(ActionEvent actionEvent) {
-    }
-
-    @javafx.fxml.FXML
-    public void logoutOnAction(ActionEvent actionEvent) {
-    }
-
-    @Deprecated
-    public void chartoverlaysOnAction(ActionEvent actionEvent) {
-    }
-
-    @Deprecated
-    public void positionhistorylogOnAction(ActionEvent actionEvent) {
-    }
-
-    @Deprecated
-    public void voyagestatusOnAction(ActionEvent actionEvent) {
-    }
-
-    @javafx.fxml.FXML
+    @FXML
     public void refreshbuttonOAC(ActionEvent actionEvent) {
+        loadPatientData();
     }
 
-    @javafx.fxml.FXML
-    public void crewmedicalhistoryOnAction(ActionEvent actionEvent) {
+    private void loadPatientData() {
+        currentpatienttableview.getItems().clear();
+
+        File f = new File("patient_cases.bin");
+        if (!f.exists()) {
+            return;
+        }
+
+        try {
+            FileInputStream fis = new FileInputStream(f);
+            ObjectInputStream ois = new ObjectInputStream(fis);
+
+            while (true) {
+                try {
+                    PatientCase pc = (PatientCase) ois.readObject();
+                    currentpatienttableview.getItems().add(pc);
+                } catch (EOFException e) {
+                    break;
+                }
+            }
+            ois.close();
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
     }
 
-    @javafx.fxml.FXML
-    public void crewhealthoverviewOnAction(ActionEvent actionEvent) {
+    @FXML
+    public void dashboardOnAction(ActionEvent actionEvent) {
+        loadPatientData();
     }
 
-    @javafx.fxml.FXML
-    public void registernewpatientOnAction(ActionEvent actionEvent) {
+    @FXML
+    public void infectiontrackingOnAction(ActionEvent actionEvent) throws IOException {
+        Helper.sceneSwitcher(actionEvent, "/com/example/airplane_carrier_project_cse213/sifat7175/medicalofficerTrackDiseases.fxml");
     }
 
-    @javafx.fxml.FXML
-    public void dailymedicalreportOnAction(ActionEvent actionEvent) {
+    @FXML
+    public void pilotfitnesstestOnAction(ActionEvent actionEvent) throws IOException {
+        Helper.sceneSwitcher(actionEvent, "/com/example/airplane_carrier_project_cse213/sifat7175/medicalofficerpilotfitnesstest.fxml");
     }
 
-    @javafx.fxml.FXML
-    public void pilotfitnesstestOnAction(ActionEvent actionEvent) {
+    @FXML
+    public void prescriptionentryOnAction(ActionEvent actionEvent) throws IOException {
+        Helper.sceneSwitcher(actionEvent, "/com/example/airplane_carrier_project_cse213/sifat7175/medicalofficerPrescriptionEntry.fxml");
     }
 
-    @javafx.fxml.FXML
-    public void prescriptionentryOnAction(ActionEvent actionEvent) {
+    @FXML
+    public void dailymedicalreportOnAction(ActionEvent actionEvent) throws IOException {
+        Helper.sceneSwitcher(actionEvent, "/com/example/airplane_carrier_project_cse213/sifat7175/medicalofficerDailyMedicalReport.fxml");
     }
 
-    @javafx.fxml.FXML
-    public void infectiontrackingOnAction(ActionEvent actionEvent) {
+    @FXML
+    public void caselistOnAction(ActionEvent actionEvent) throws IOException {
+        Helper.sceneSwitcher(actionEvent, "/com/example/airplane_carrier_project_cse213/sifat7175/medicalofficerCaseList.fxml");
     }
 
-    @javafx.fxml.FXML
-    public void caselistOnAction(ActionEvent actionEvent) {
+    @FXML
+    public void crewhealthoverviewOnAction(ActionEvent actionEvent) throws IOException {
+        Helper.sceneSwitcher(actionEvent, "/com/example/airplane_carrier_project_cse213/sifat7175/medicalofficerCrewOverviewHealthStatus.fxml");
+    }
+
+    @FXML
+    public void crewmedicalhistoryOnAction(ActionEvent actionEvent) throws IOException {
+        Helper.sceneSwitcher(actionEvent, "/com/example/airplane_carrier_project_cse213/sifat7175/medicalofficerViewIndividualCrewHistory.fxml");
+    }
+
+    @FXML
+    public void registernewpatientOnAction(ActionEvent actionEvent) throws IOException {
+        Helper.sceneSwitcher(actionEvent, "/com/example/airplane_carrier_project_cse213/sifat7175/medicalofficerNewCaseEntryForapatient.fxml");
+    }
+
+    @FXML
+    public void logoutOnAction(ActionEvent actionEvent) throws IOException {
+        Helper.sceneSwitcher(actionEvent, "/com/example/airplane_carrier_project_cse213/login.fxml");
     }
 }
