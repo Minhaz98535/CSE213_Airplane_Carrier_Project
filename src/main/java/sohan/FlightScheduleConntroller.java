@@ -1,21 +1,21 @@
 package sohan;
-import NonUser.FlightSchedule;
+
 import javafx.fxml.FXML;
 import javafx.event.ActionEvent;
 import javafx.scene.control.DatePicker;
 import javafx.scene.control.Label;
 import javafx.scene.control.TableColumn;
-import NonUser.FlightSchedule;
+
 public class FlightScheduleConntroller {
 
     @FXML
-    private TableColumn<FlightSchedule,String> date;
+    private TableColumn<?, ?> date;
 
     @FXML
-    private TableColumn<FlightSchedule,Integer> launchtime;
+    private TableColumn<?, ?> launchtime;
 
     @FXML
-    private TableColumn<FlightSchedule,Integer> flightno;
+    private TableColumn<?, ?> flightno;
 
     @FXML
     private Label flightschedule;
@@ -30,7 +30,7 @@ public class FlightScheduleConntroller {
     private DatePicker flightscheduledate;
 
     @FXML
-    private TableColumn<FlightSchedule,String> status;
+    private TableColumn<?, ?> status;
 
     @FXML
     public void initialize() {

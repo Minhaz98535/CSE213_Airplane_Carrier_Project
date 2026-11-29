@@ -1,51 +1,47 @@
-
 package NonUser;
 
-import java.io.Serializable;
-import java.time.LocalDate;
+public class FlightReport {
+    private String reportId;
+    private String departureTime;
+    private String arrivalTime;
+    private String observations;
 
-public class FlightReport implements Serializable {
-
-    private static final long serialVersionUID = 1L;
-
-    private String aircraftId;
-    private String severity;
-    private String category;
-    private String problem;
-    private String observation;
-
-    public FlightReport(String aircraftId, LocalDate severity,
-                        String category, String problem,
-                        String observation) {
-
-        this.aircraftId = aircraftId;
-        this.severity = severity;
-        this.category = category;
-        this.problem = problem;
-        this.observation = observation;
+    public FlightReport(String arrivalTime, String departureTime, String observations, String reportId) {
+        this.arrivalTime = arrivalTime;
+        this.departureTime = departureTime;
+        this.observations = observations;
+        this.reportId = reportId;
     }
 
-    public String getAircraftId() {
-        return aircraftId;
+    public String getArrivalTime() {
+        return arrivalTime;
     }
 
-    public String getSeverity() {
-        return severity;
+    public void setArrivalTime(String arrivalTime) {
+        this.arrivalTime = arrivalTime;
     }
 
-    public String getCategory() {
-        return category;
+    public String getDepartureTime() {
+        return departureTime;
     }
 
-    public String getProblem() {
-        return problem;
+    public void setDepartureTime(String departureTime) {
+        this.departureTime = departureTime;
     }
 
-    public String getObservation() {
-        return observation;
+    public String getObservations() {
+        return observations;
     }
 
-    public LocalDate getFlightDate() {
-        return null;
+    public void setObservations(String observations) {
+        this.observations = observations;
+    }
+
+    public String getReportId() {
+        return reportId;
+    }
+
+    public void setReportId(String reportId) {
+        this.reportId = reportId;
     }
 }

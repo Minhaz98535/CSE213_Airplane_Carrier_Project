@@ -1,26 +1,18 @@
-
 package NonUser;
 
 import java.time.LocalDate;
 
 public class WeatherInfo {
+    protected LocalDate date;
+    protected String temperature, windDirection, condition;
 
-    private LocalDate date;
-    private double temperature;
-    private String windDirection;
-
-
-    // Constructor
-    public WeatherInfo(LocalDate date, double temperature,
-                       String windDirection) {
-
+    public WeatherInfo(LocalDate date, String temperature, String windDirection, String condition) {
         this.date = date;
         this.temperature = temperature;
         this.windDirection = windDirection;
+        this.condition = condition;
     }
 
-
-    // Date Getter and Setter
     public LocalDate getDate() {
         return date;
     }
@@ -29,18 +21,14 @@ public class WeatherInfo {
         this.date = date;
     }
 
-
-    // Temperature Getter and Setter
-    public double getTemperature() {
+    public String getTemperature() {
         return temperature;
     }
 
-    public void setTemperature(double temperature) {
+    public void setTemperature(String temperature) {
         this.temperature = temperature;
     }
 
-
-    // Wind Direction Getter and Setter
     public String getWindDirection() {
         return windDirection;
     }
