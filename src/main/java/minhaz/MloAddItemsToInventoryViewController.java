@@ -76,7 +76,7 @@ public class MloAddItemsToInventoryViewController
         i.setStatus();
 
         if(Objects.equals(inventoryType, "Maintenance Tool")){
-            writeToBin("maintenanceTool.bin", i);
+            writeToBin("maintenanceTools.bin", i);
         }
         else{
             writeToBin("spareParts.bin", i);
