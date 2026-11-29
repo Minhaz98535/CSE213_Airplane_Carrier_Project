@@ -70,7 +70,7 @@ public class FdoApproveAircraftReadinessViewController
         aircraftTypeCol.setCellValueFactory(new PropertyValueFactory<>("aircraftType"));
         aircraftStatusCol.setCellValueFactory(new PropertyValueFactory<>("aircraftStatus"));
 
-        ArrayList<Aircraft> aircraftArrayList = readAircraft("aircrafts.bin");
+        ArrayList<Aircraft> aircraftArrayList = readAircraft("aircraft.bin");
         for(Aircraft aCraft : aircraftArrayList){
             if(Objects.equals(aCraft.getAircraftStatus(), "Undecided")){
                 aircraftTableView.getItems().add(aCraft);
@@ -83,13 +83,13 @@ public class FdoApproveAircraftReadinessViewController
     public void confirmButtonOnAction(ActionEvent actionEvent) throws IOException {
         int selectedId = idSelectionComboBox.getValue();
 
-        ArrayList<Aircraft> aircraftArrayList = readAircraft("aircrafts.bin");
+        ArrayList<Aircraft> aircraftArrayList = readAircraft("aircraft.bin");
         for(Aircraft aCraft : aircraftArrayList){
             if(Objects.equals(aCraft.getAircraftId(), selectedId)){
                 aCraft.setAircraftStatus("Ready");
             }
         }
-        rewriteAircraft("aircrafts.bin", aircraftArrayList);
+        rewriteAircraft("aircraft.bin", aircraftArrayList);
         aircraftTableView.getItems().clear();
         aircraftTableView.getItems().addAll(aircraftArrayList);
 

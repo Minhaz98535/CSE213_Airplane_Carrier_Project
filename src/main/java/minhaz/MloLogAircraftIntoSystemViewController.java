@@ -58,7 +58,7 @@ public class MloLogAircraftIntoSystemViewController
         Aircraft a = new Aircraft(
                 id, name, type, "Undecided"
         );
-        writeToBin("aircrafts.bin", a);
+        writeToBin("aircraft.bin", a);
         Alert s = new Alert(Alert.AlertType.CONFIRMATION);
         s.setContentText("Aircraft Logged into System!");
         s.showAndWait();
