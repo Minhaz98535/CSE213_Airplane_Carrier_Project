@@ -5,11 +5,11 @@ import java.time.LocalDate;
 
 public class ScheduleMission implements Serializable {
     protected int missionID, flightID, aircraftID, pilotID;
-    protected String missionName, pilotName, flightTime;
+    protected String missionName, pilotName, flightTime, missionStatus;
     protected LocalDate missionDate;
     protected boolean isFlightApproved, isFlightPending;
 
-    public ScheduleMission(int missionID, int flightID, int aircraftID, int pilotID, String missionName, String pilotName, String flightTime, LocalDate missionDate, boolean isFlightApproved, boolean isFlightPending) {
+    public ScheduleMission(int missionID, int flightID, int aircraftID, int pilotID, String missionName, String pilotName, String flightTime, LocalDate missionDate, boolean isFlightApproved, boolean isFlightPending, String missionStatus) {
         this.missionID = missionID;
         this.flightID = flightID;
         this.aircraftID = aircraftID;
@@ -20,6 +20,7 @@ public class ScheduleMission implements Serializable {
         this.missionDate = missionDate;
         this.isFlightApproved = isFlightApproved;
         this.isFlightPending = isFlightPending;
+        this.missionStatus = missionStatus;
     }
 
     public int getMissionID() {
@@ -102,6 +103,14 @@ public class ScheduleMission implements Serializable {
         isFlightPending = flightPending;
     }
 
+    public String getMissionStatus() {
+        return missionStatus;
+    }
+
+    public void setMissionStatus(String missionStatus) {
+        this.missionStatus = missionStatus;
+    }
+
     @Override
     public String toString() {
         return "ScheduleMission{" +
@@ -112,9 +121,38 @@ public class ScheduleMission implements Serializable {
                 ", missionName='" + missionName + '\'' +
                 ", pilotName='" + pilotName + '\'' +
                 ", flightTime='" + flightTime + '\'' +
+                ", missionStatus='" + missionStatus + '\'' +
                 ", missionDate=" + missionDate +
                 ", isFlightApproved=" + isFlightApproved +
                 ", isFlightPending=" + isFlightPending +
                 '}';
+    }
+
+    public String getMissionCurrentStatus(){
+        if((missionDate.isBefore(LocalDate.now()) || missionDate.equals(LocalDate.now())) && pilotName.isEmpty() ){
+            return "Cancelled";
+        }
+        if(missionDate.equals(LocalDate.now())){
+            return "In Progress";
+        }
+        else if(missionDate.isAfter(LocalDate.now())){
+            return "Completed";
+        }
+        else if(!pilotName.isEmpty() && (isFlightApproved && !isFlightPending)){
+            return "Ready";
+        }
+        else if(!pilotName.isEmpty()){
+            return "Pilot Assigned";
+        }
+        else if(!flightTime.isEmpty()){
+            return "Flight Assigned";
+        }
+        else if(flightTime.isEmpty()){
+            return "Created";
+        }
+        else{
+            return "Aircraft Assigned";
+        }
+
     }
 }
