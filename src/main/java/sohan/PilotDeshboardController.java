@@ -1,9 +1,9 @@
 package sohan;
-import User.Pilot;
 
 import javafx.fxml.FXML;
 import javafx.event.ActionEvent;
 import javafx.scene.control.Label;
+import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.StackPane;
 
 public class PilotDeshboardController {
@@ -13,6 +13,9 @@ public class PilotDeshboardController {
 
     @FXML
     private StackPane Fxmlgoalload;
+
+    @FXML
+    private BorderPane pilotdeshboardborder;
 
     @FXML
     private Label pilotdeshboardlebel;
