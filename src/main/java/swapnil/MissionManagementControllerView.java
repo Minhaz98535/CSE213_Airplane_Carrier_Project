@@ -68,23 +68,6 @@ public class MissionManagementControllerView
         return missions;
     }
 
-    public void writeToBin(String binFile, Object u) throws IOException {
-        File f;
-        FileOutputStream fos;
-        ObjectOutputStream oos;
-        f = new File(binFile);
-        if(f.exists()){
-            fos = new FileOutputStream(f, true);
-            oos = new AppendableObjectOutputStream(fos);
-        }
-        else{
-            fos = new FileOutputStream(f);
-            oos = new ObjectOutputStream(fos);
-        }
-        oos.writeObject(u);
-        oos.close();
-    }
-
     @javafx.fxml.FXML
     public void initialize() throws IOException {
         inputMissionTypeCB.getItems().addAll("Patrol","Surveillance", "Rescue", "Transport", "Training");
@@ -143,7 +126,7 @@ public class MissionManagementControllerView
         Mission m = new Mission(
             id, name, type, target, description, "In Progress", "Low", date
         );
-        writeToBin("missions.bin", m);
+        Helper.writeToBin("missions.bin", m);
         MissionTableVIew.getItems().add(m);
     }
 }

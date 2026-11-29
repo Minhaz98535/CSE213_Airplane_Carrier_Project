@@ -1,8 +1,8 @@
 package com.example.airplane_carrier_project_cse213;
 
 public class Login {
-    private String userRole;
-    private Integer userId;
+    private final String userRole;
+    private final Integer userId;
     private String password;
 
     public Login(String userRole, Integer userId, String password) {
