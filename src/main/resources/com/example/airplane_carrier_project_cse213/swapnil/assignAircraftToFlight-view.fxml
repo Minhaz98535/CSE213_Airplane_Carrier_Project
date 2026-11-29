@@ -38,18 +38,18 @@
             <Font name="System Bold Italic" size="17.0" />
          </font>
       </Text>
-      <TableView fx:id="FlightSchdeuleTableView" layoutX="34.0" layoutY="166.0" prefHeight="200.0" prefWidth="499.0">
+      <TableView fx:id="ScheduleMissionTableView" layoutX="34.0" layoutY="166.0" prefHeight="200.0" prefWidth="499.0">
         <columns>
-          <TableColumn fx:id="flightIdCol" prefWidth="91.66947174072266" text="Flight ID" />
-          <TableColumn fx:id="missionNameCol" prefWidth="116.33052062988281" text="Assign mission" />
-            <TableColumn fx:id="flightDateCol" prefWidth="82.67367553710938" text="Date" />
-            <TableColumn fx:id="flightTimeCol" prefWidth="92.16949462890625" text="Time" />
-            <TableColumn fx:id="aircraftIdCol" prefWidth="116.33047485351562" text="Aircraft ID" />
+          <TableColumn fx:id="flightIDCol" prefWidth="91.66947174072266" text="Flight ID" />
+          <TableColumn fx:id="missionNamesCol" prefWidth="116.33052062988281" text="Assign mission" />
+            <TableColumn fx:id="flightsDateCol" prefWidth="82.67367553710938" text="Date" />
+            <TableColumn fx:id="flightTimesCol" prefWidth="92.16949462890625" text="Time" />
+            <TableColumn fx:id="aircraftiDCol" prefWidth="116.33047485351562" text="Aircraft ID" />
         </columns>
       </TableView>
       <TableView fx:id="AircraftTableView" layoutX="633.0" layoutY="165.0" prefHeight="200.0" prefWidth="350.0">
          <columns>
-            <TableColumn fx:id="aircraftIdCol" prefWidth="107.24981689453125" text="Aircraft ID" />
+            <TableColumn fx:id="aircraftIDCol" prefWidth="107.24981689453125" text="Aircraft ID" />
             <TableColumn fx:id="aircraftTypeCol" prefWidth="131.75390625" text="Type" />
             <TableColumn fx:id="aircraftAvailabilityCol" prefWidth="109.5" text="Availability" />
          </columns>

@@ -38,11 +38,11 @@
             <Font name="System Bold Italic" size="17.0" />
          </font>
       </Text>
-      <TableView fx:id="MissionTbaleView" layoutX="62.0" layoutY="148.0" prefHeight="197.0" prefWidth="894.0">
+      <TableView fx:id="SchdeuleMissionTableView" layoutX="62.0" layoutY="148.0" prefHeight="197.0" prefWidth="894.0">
          <columns>
             <TableColumn fx:id="missionIdCol" prefWidth="116.38148498535156" text="Mission ID" />
             <TableColumn fx:id="missionNameCol" prefWidth="198.97686767578125" text="Mission Name" />
-            <TableColumn fx:id="FlightIdCol" prefWidth="182.52313232421875" text="Flight ID" />
+            <TableColumn fx:id="flightIdCol" prefWidth="182.52313232421875" text="Flight ID" />
             <TableColumn fx:id="missionDateCol" prefWidth="205.88723754882812" text="Date" />
             <TableColumn fx:id="missionStatusCol" prefWidth="191.35821533203125" text="Status" />
          </columns>

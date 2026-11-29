@@ -1,8 +1,52 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
 <?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.text.Font?>
 
-
-<AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="600.0" prefWidth="1024.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="CONTROLLER_NAME">
-
+<AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="600.0" prefWidth="1024.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="minhaz.FdoViewSparePartsReportViewController">
+   <children>
+      <Label layoutX="321.0" layoutY="30.0" text="View Spare Part Reports">
+         <font>
+            <Font size="36.0" />
+         </font>
+      </Label>
+      <TableView fx:id="sparePartsTableView" layoutX="110.0" layoutY="177.0" prefHeight="321.0" prefWidth="804.0">
+        <columns>
+          <TableColumn fx:id="idCol" prefWidth="75.0" text="Id" />
+          <TableColumn fx:id="nameCol" prefWidth="128.00001525878906" text="Name" />
+            <TableColumn fx:id="typeCol" prefWidth="136.00006103515625" text="Type" />
+            <TableColumn fx:id="qtyCol" prefWidth="79.199951171875" text="Quantity" />
+            <TableColumn fx:id="scarceCol" prefWidth="88.800048828125" text="Scarce Limit" />
+            <TableColumn fx:id="surplusCol" prefWidth="135.199951171875" text="Surplus Limit" />
+            <TableColumn fx:id="statusCol" prefWidth="166.40008544921875" text="Status" />
+        </columns>
+      </TableView>
+      <Label layoutX="110.0" layoutY="141.0" text="Filter Using Type">
+         <font>
+            <Font size="18.0" />
+         </font>
+      </Label>
+      <Label layoutX="440.0" layoutY="141.0" text="Filter Using Status">
+         <font>
+            <Font size="18.0" />
+         </font>
+      </Label>
+      <ComboBox fx:id="filterTypeComboBox" layoutX="262.0" layoutY="142.0" prefWidth="150.0" />
+      <ComboBox fx:id="filterStatusComboBox" layoutX="596.0" layoutY="142.0" prefWidth="150.0" />
+      <Button layoutX="769.0" layoutY="140.0" mnemonicParsing="false" onAction="#filterButtonOnAction" prefHeight="27.0" prefWidth="143.0" text="Filter">
+         <font>
+            <Font size="13.0" />
+         </font>
+      </Button>
+      <Button layoutX="110.0" layoutY="512.0" mnemonicParsing="false" onAction="#backToDashboardButtonOnAction" text="Back">
+         <font>
+            <Font size="24.0" />
+         </font>
+      </Button>
+   </children>
 </AnchorPane>

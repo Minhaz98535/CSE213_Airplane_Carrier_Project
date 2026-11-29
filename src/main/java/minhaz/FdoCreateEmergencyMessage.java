@@ -68,7 +68,7 @@ public class FdoCreateEmergencyMessage
 
     @javafx.fxml.FXML
     public void initialize() {
-        urgencyLevelComboBox.getItems().addAll("Emergency", "Non-Urgent");
+        urgencyLevelComboBox.getItems().addAll("Urgent", "General");
     }
 
     @javafx.fxml.FXML
@@ -85,7 +85,7 @@ public class FdoCreateEmergencyMessage
         }
 
         Message m = new Message(
-                id, subject, "Flight Deck Officer", messageContent, urgencyLevel, "Received", sendingDate
+                id, subject, "Flight Deck Officer", messageContent, urgencyLevel, "Unread", sendingDate
         );
         writeToBin("messages.bin", m);
         Alert a = new Alert(Alert.AlertType.CONFIRMATION);

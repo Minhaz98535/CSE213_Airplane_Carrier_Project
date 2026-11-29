@@ -55,11 +55,30 @@ public class FdoApproveAircraftReadinessViewController
         return aircraftArrayList;
     }
 
-    public void rewriteAircraft(String binFile, ArrayList<Aircraft> aircraftArrayList) throws IOException {
+    public void writeToBin(String binFile, Object u) throws IOException{
+        File f = new File(binFile);
+        FileOutputStream fos;
+        ObjectOutputStream oos;
+        if(f.exists()){
+            fos = new FileOutputStream(binFile, true);
+            oos = new AppendableObjectOutputStream(fos);
+        }
+        else{
+            fos = new FileOutputStream(binFile);
+            oos = new ObjectOutputStream(fos);
+        }
+        oos.writeObject(u);
+        oos.close();
+
+    }
+
+    public void deleteUnapprovedAircraft(String binFile, ArrayList<Aircraft> arrayList) throws IOException {
         FileOutputStream fos = new FileOutputStream(binFile);
         ObjectOutputStream oos = new ObjectOutputStream(fos);
-        for (Aircraft aCraft : aircraftArrayList) {
-            oos.writeObject(aCraft);
+        for (Aircraft a : arrayList) {
+            if(Objects.equals(a.getAircraftStatus(), "Undecided")){
+                oos.writeObject(a);
+            }
         }
         oos.close();
     }
@@ -70,10 +89,10 @@ public class FdoApproveAircraftReadinessViewController
         aircraftTypeCol.setCellValueFactory(new PropertyValueFactory<>("aircraftType"));
         aircraftStatusCol.setCellValueFactory(new PropertyValueFactory<>("aircraftStatus"));
 
-        ArrayList<Aircraft> aircraftArrayList = readAircraft("aircraft.bin");
+        ArrayList<Aircraft> aircraftArrayList = readAircraft("unapprovedAircrafts.bin");
+        aircraftTableView.getItems().addAll(aircraftArrayList);
         for(Aircraft aCraft : aircraftArrayList){
             if(Objects.equals(aCraft.getAircraftStatus(), "Undecided")){
-                aircraftTableView.getItems().add(aCraft);
                 idSelectionComboBox.getItems().add(aCraft.getAircraftId());
             }
         }
@@ -81,18 +100,25 @@ public class FdoApproveAircraftReadinessViewController
 
     @javafx.fxml.FXML
     public void confirmButtonOnAction(ActionEvent actionEvent) throws IOException {
-        int selectedId = idSelectionComboBox.getValue();
+        Integer selectedId = idSelectionComboBox.getValue();
+        if (selectedId == null) {
+            return;
+        }
 
-        ArrayList<Aircraft> aircraftArrayList = readAircraft("aircraft.bin");
-        for(Aircraft aCraft : aircraftArrayList){
-            if(Objects.equals(aCraft.getAircraftId(), selectedId)){
+        ArrayList<Aircraft> aircraftArrayList = readAircraft("unapprovedAircrafts.bin");
+        for (Aircraft aCraft : aircraftArrayList) {
+            if (Objects.equals(aCraft.getAircraftId(), selectedId)) {
                 aCraft.setAircraftStatus("Ready");
+                writeToBin("aircrafts.bin", aCraft);
+                deleteUnapprovedAircraft("unapprovedAircrafts.bin", aircraftArrayList);
+                break;
             }
         }
-        rewriteAircraft("aircraft.bin", aircraftArrayList);
+
+        aircraftArrayList = readAircraft("unapprovedAircrafts.bin");
         aircraftTableView.getItems().clear();
         aircraftTableView.getItems().addAll(aircraftArrayList);
-
+        idSelectionComboBox.getItems().remove(selectedId);
     }
 
     @javafx.fxml.FXML
