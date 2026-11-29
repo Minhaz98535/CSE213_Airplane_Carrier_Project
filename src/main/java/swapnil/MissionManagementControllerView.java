@@ -1,4 +1,5 @@
 package swapnil;
+import javafx.scene.control.Alert;
 
 import NonUser.Mission;
 import com.example.airplane_carrier_project_cse213.AppendableObjectOutputStream;
@@ -128,5 +129,13 @@ public class MissionManagementControllerView
         );
         Helper.writeToBin("missions.bin", m);
         MissionTableVIew.getItems().add(m);
+
+        Alert a = new Alert(Alert.AlertType.CONFIRMATION);
+        a.setTitle("Confirmation Alert!!!");
+        a.setContentText("Are you sure??");
+        a.showAndWait();
     }
+
+
+
 }
