@@ -74,7 +74,7 @@ public class MloViewMaintenanceToolsInventoryViewController
         scarcityTableCol.setCellValueFactory(new PropertyValueFactory<>("scarceLimit"));
         surplusTableCol.setCellValueFactory(new PropertyValueFactory<>("surplusLimit"));
 
-        ArrayList<InventoryItem> m = readMaintenanceTool("maintenanceTool.bin");
+        ArrayList<InventoryItem> m = readMaintenanceTool("maintenanceTools.bin");
         toolInventoryTableView.getItems().addAll(m);
 
     }
@@ -87,7 +87,7 @@ public class MloViewMaintenanceToolsInventoryViewController
     @javafx.fxml.FXML
     public void filterButtonOnAction(ActionEvent actionEvent) throws IOException {
         toolInventoryTableView.getItems().clear();
-        ArrayList<InventoryItem> m = readMaintenanceTool("maintenanceTool.bin");
+        ArrayList<InventoryItem> m = readMaintenanceTool("maintenanceTools.bin");
         if(typeComboBox.getValue() == null || statusComboBox.getValue() == null){
             Alert a = new Alert(Alert.AlertType.ERROR);
             a.setContentText("Please Select both the filters!");

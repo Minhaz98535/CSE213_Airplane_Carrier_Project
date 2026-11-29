@@ -1,9 +1,6 @@
 package swapnil;
 
-import NonUser.EmergencyAlert;
-import NonUser.FlightSchedule;
-import NonUser.IncidentReport;
-import NonUser.Mission;
+import NonUser.*;
 import com.example.airplane_carrier_project_cse213.Helper;
 import javafx.event.ActionEvent;
 import javafx.scene.control.CheckBox;
@@ -19,21 +16,21 @@ import java.util.ArrayList;
 public class flightScheduleApprovalViewController
 {
     @javafx.fxml.FXML
-    private TableColumn <FlightSchedule, String> missionNameCol;
+    private TableColumn <ScheduleMission, String> missionNameCol;
     @javafx.fxml.FXML
     private CheckBox isApprovedCHK;
     @javafx.fxml.FXML
-    private TableColumn <FlightSchedule, Integer> flightIdCol;
+    private TableColumn <ScheduleMission, Integer> flightIdCol;
     @javafx.fxml.FXML
-    private TableColumn <FlightSchedule, LocalDate> flightDateCol;
+    private TableColumn <ScheduleMission, LocalDate> flightDateCol;
     @javafx.fxml.FXML
-    private TableView <FlightSchedule> FlightScheduleTableView;
+    private TableView <ScheduleMission> FlightScheduleTableView;
     @javafx.fxml.FXML
     private ComboBox <Integer> selectFlightIdCB;
     @javafx.fxml.FXML
-    private TableColumn <FlightSchedule, Boolean> isApprovedCol;
+    private TableColumn <ScheduleMission, Boolean> isApprovedCol;
     @javafx.fxml.FXML
-    private TableColumn <FlightSchedule, String> flightTimeCol;
+    private TableColumn <ScheduleMission, String> flightTimeCol;
 
     public ArrayList<FlightSchedule> readFlightSchedules(String binFile) throws IOException {
         ArrayList <FlightSchedule> alerts = new ArrayList<FlightSchedule>();
@@ -59,6 +56,39 @@ public class flightScheduleApprovalViewController
         return alerts;
     }
 
+    public ArrayList<ScheduleMission> readScheduleMissions(String binFile) throws IOException {
+        ArrayList <ScheduleMission> alerts = new ArrayList<ScheduleMission>();
+        File f;
+        FileInputStream fis;
+        ObjectInputStream ois;
+        f = new File(binFile);
+        if (!f.exists() || f.length() == 0) {
+            return alerts;
+        }
+        fis = new FileInputStream(f);
+        ois = new ObjectInputStream(fis);
+        ScheduleMission m;
+        try{
+            while(true){
+                m = (ScheduleMission) ois.readObject();
+                alerts.add(m);
+            }
+        }catch (EOFException | ClassNotFoundException e){
+        }
+
+        ois.close();
+        return alerts;
+    }
+
+    public void rewriteScheduleMissions(String binFile, ArrayList<ScheduleMission> alerts) throws IOException {
+        FileOutputStream fos = new FileOutputStream(binFile);
+        ObjectOutputStream oos = new ObjectOutputStream(fos);
+        for (ScheduleMission m : alerts) {
+            oos.writeObject(m);
+        }
+        oos.close();
+    }
+
     public void rewriteFlightSchedules(String binFile, ArrayList<FlightSchedule> alerts) throws IOException {
         FileOutputStream fos = new FileOutputStream(binFile);
         ObjectOutputStream oos = new ObjectOutputStream(fos);
@@ -70,14 +100,15 @@ public class flightScheduleApprovalViewController
 
     @javafx.fxml.FXML
     public void initialize() throws IOException {
-        flightIdCol.setCellValueFactory(new PropertyValueFactory<>("flightId"));
-        flightDateCol.setCellValueFactory(new PropertyValueFactory<>("flightDate"));
+        flightIdCol.setCellValueFactory(new PropertyValueFactory<>("flightID"));
+        flightDateCol.setCellValueFactory(new PropertyValueFactory<>("missionDate"));
         flightTimeCol.setCellValueFactory(new PropertyValueFactory<>("flightTime"));
         missionNameCol.setCellValueFactory(new PropertyValueFactory<>("missionName"));
-        isApprovedCol.setCellValueFactory(new PropertyValueFactory<>("isApproved"));
+        isApprovedCol.setCellValueFactory(new PropertyValueFactory<>("isFlightApproved"));
 
         ArrayList <FlightSchedule> flights = readFlightSchedules("flightSchedules.bin");
-        FlightScheduleTableView.getItems().addAll(flights);
+        ArrayList <ScheduleMission> scFlights = readScheduleMissions("scheduleMissions.bin");
+        FlightScheduleTableView.getItems().addAll(scFlights);
         for(FlightSchedule f : flights){
             selectFlightIdCB.getItems().add(f.getFlightId());
         }
@@ -94,11 +125,21 @@ public class flightScheduleApprovalViewController
                 break;
             }
         }
+
+        ArrayList <ScheduleMission> scFlights = readScheduleMissions("scheduleMissions.bin");
+        for(ScheduleMission f : scFlights){
+            if(f.getFlightID()==selectFlightIdCB.getValue()){
+                f.setFlightApproved(false);
+                f.setFlightApproved(false);
+                break;
+            }
+        }
+
         rewriteFlightSchedules("flightSchedules.bin", flights);
         flights = readFlightSchedules("flightSchedules.bin");
 
         FlightScheduleTableView.getItems().clear();
-        FlightScheduleTableView.getItems().addAll(flights);
+        FlightScheduleTableView.getItems().addAll(scFlights);
     }
 
     @javafx.fxml.FXML
@@ -108,16 +149,16 @@ public class flightScheduleApprovalViewController
 
     @javafx.fxml.FXML
     public void flterFlightScheduleByApprovedCheckBoxBTN(ActionEvent actionEvent) throws IOException {
-        ArrayList <FlightSchedule> flights = readFlightSchedules("flightSchedules.bin");
+        ArrayList <ScheduleMission> scFlights = readScheduleMissions("scheduleMissions.bin");
         FlightScheduleTableView.getItems().clear();
-        for(FlightSchedule f : flights){
-            if(isApprovedCHK.isSelected() && f.getPending()){
+        for(ScheduleMission f : scFlights){
+            if(isApprovedCHK.isSelected() && f.isFlightApproved()){
                 FlightScheduleTableView.getItems().add(f);
             }
         }
         selectFlightIdCB.getItems().clear();
-        for(FlightSchedule f : FlightScheduleTableView.getItems()){
-            selectFlightIdCB.getItems().add(f.getFlightId());
+        for(ScheduleMission f : FlightScheduleTableView.getItems()){
+            selectFlightIdCB.getItems().add(f.getFlightID());
         }
     }
 
@@ -134,7 +175,19 @@ public class flightScheduleApprovalViewController
         rewriteFlightSchedules("flightSchedules.bin", flights);
         flights = readFlightSchedules("flightSchedules.bin");
 
+        ArrayList <ScheduleMission> scFlights = readScheduleMissions("scheduleMissions.bin");
+        for(ScheduleMission f : scFlights){
+            if(f.getFlightID()==selectFlightIdCB.getValue()){
+                f.setFlightApproved(true);
+                f.setFlightApproved(false);
+                break;
+            }
+        }
+
+        rewriteFlightSchedules("flightSchedules.bin", flights);
+        flights = readFlightSchedules("flightSchedules.bin");
+
         FlightScheduleTableView.getItems().clear();
-        FlightScheduleTableView.getItems().addAll(flights);
+        FlightScheduleTableView.getItems().addAll(scFlights);
     }
 }
