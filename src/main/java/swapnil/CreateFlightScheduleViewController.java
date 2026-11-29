@@ -115,8 +115,9 @@ public class CreateFlightScheduleViewController
     public void checkWeatherBTN(ActionEvent actionEvent) throws IOException {
         LocalDate date = flightDateDP.getValue();
         String condition = "Opps! No Data Found";
-        String remarks = "";
+        String remarks = "Cant be decided without \nenough informations :)";
         ArrayList<WeatherInfo> weathers = readWeatherInfo("weatherInfo.bin");
+
         for(WeatherInfo w : weathers){
             if(w.getDate().equals(date)){
                 condition = w.getCondition();

@@ -111,9 +111,9 @@ public class MissionManagementControllerView
 
     @javafx.fxml.FXML
     public void assignMissionBTN(ActionEvent actionEvent) throws IOException {
-        String name = inputMissionNameTF.getText();
-        String target = inputMissionTargetTF.getText();
-        String description = inputMissionDescriptionTA.getText();
+        String name = inputMissionNameTF.getText().trim();
+        String target = inputMissionTargetTF.getText().trim();
+        String description = inputMissionDescriptionTA.getText().trim();
         LocalDate date = inputMissionDateDP.getValue();
         String type = inputMissionTypeCB.getValue();
         int id = 100;
@@ -122,7 +122,18 @@ public class MissionManagementControllerView
             id++;
         }
 
-//      ------------------------------  Validatation ----------------------
+        Alert a = new Alert(Alert.AlertType.ERROR);
+
+        if(name.isEmpty()){
+            a.setContentText("Mission Name cant be blank!!");
+            a.showAndWait();
+            return;
+        }
+        if(date.isBefore(LocalDate.now())){
+            a.setContentText("Date cant be from past!");
+            a.showAndWait();
+            return;
+        }
 
         Mission m = new Mission(
             id, name, type, target, description, "In Progress", "Low", date
@@ -130,10 +141,10 @@ public class MissionManagementControllerView
         Helper.writeToBin("missions.bin", m);
         MissionTableVIew.getItems().add(m);
 
-        Alert a = new Alert(Alert.AlertType.CONFIRMATION);
-        a.setTitle("Confirmation Alert!!!");
-        a.setContentText("Are you sure??");
-        a.showAndWait();
+        Alert aa = new Alert(Alert.AlertType.CONFIRMATION);
+        aa.setTitle("Confirmation Alert!!!");
+        aa.setContentText("Are you sure??");
+        aa.showAndWait();
     }
 
 

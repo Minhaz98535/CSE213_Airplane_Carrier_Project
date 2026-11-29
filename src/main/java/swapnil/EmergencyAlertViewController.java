@@ -120,8 +120,8 @@ public class EmergencyAlertViewController
         boolean actionApproved = false;
         for(IncidentReport r : reports){
             if(r.getReportId()==selectReportIdCB.getValue()){
-                alertType = r.getReportType();
-                alertSeverity = r.getDamageSeverity();
+                alertType = r.getReportType().trim();
+                alertSeverity = r.getDamageSeverity().trim();
                 break;
             }
         }
@@ -129,6 +129,13 @@ public class EmergencyAlertViewController
         ArrayList <EmergencyAlert> alerts = readEmergencyAlerts("emergencyAlerts.bin");
         for(EmergencyAlert a : alerts){
             id++;
+        }
+
+        if(alertType.isEmpty()){
+            alertType = "Undefined";
+        }
+        if(alertSeverity.isEmpty()){
+            alertType = "Low";
         }
 
         EmergencyAlert a = new EmergencyAlert(
