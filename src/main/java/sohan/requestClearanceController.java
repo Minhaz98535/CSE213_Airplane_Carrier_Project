@@ -1,15 +1,24 @@
 
 package sohan;
+
 import NonUser.FlightClearance;
+
 import javafx.fxml.FXML;
 import javafx.event.ActionEvent;
 import javafx.scene.control.ComboBox;
 import javafx.scene.control.Label;
+import javafx.scene.control.Alert;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
-import javafx.scene.control.Alert;
+
+import java.io.*;
+import java.util.ArrayList;
+import java.time.LocalDateTime;
 
 public class requestClearanceController {
+
+    private static final String BIN_FILE =
+            "data/FlightClearance.bin";
 
     @FXML
     private Label showaicraftnotreadymassage;
@@ -31,6 +40,73 @@ public class requestClearanceController {
 
     @FXML
     private TableColumn<?, ?> timeCol;
+
+
+    // Read all clearance records
+    public ArrayList<FlightClearance> readClearance(
+            String binFile) throws IOException {
+
+        ArrayList<FlightClearance> clearanceList =
+                new ArrayList<>();
+
+        File file = new File(binFile);
+
+        if (!file.exists() || file.length() == 0) {
+            return clearanceList;
+        }
+
+        try (ObjectInputStream ois =
+                     new ObjectInputStream(
+                             new FileInputStream(file))) {
+
+            while (true) {
+                try {
+                    FlightClearance clearance =
+                            (FlightClearance) ois.readObject();
+
+                    clearanceList.add(clearance);
+
+                } catch (EOFException e) {
+                    break;
+
+                } catch (ClassNotFoundException e) {
+                    throw new IOException(
+                            "FlightClearance class not found.", e
+                    );
+                }
+            }
+        }
+
+        return clearanceList;
+    }
+
+
+    // Save all clearance records
+    public void rewriteClearance(
+            String binFile,
+            ArrayList<FlightClearance> clearanceList
+    ) throws IOException {
+
+        File file = new File(binFile);
+        File parent = file.getParentFile();
+
+        if (parent != null && !parent.exists()) {
+            if (!parent.mkdirs()) {
+                throw new IOException(
+                        "Could not create data directory."
+                );
+            }
+        }
+
+        try (ObjectOutputStream oos =
+                     new ObjectOutputStream(
+                             new FileOutputStream(file))) {
+
+            for (FlightClearance clearance : clearanceList) {
+                oos.writeObject(clearance);
+            }
+        }
+    }
 
 
     @FXML
@@ -63,10 +139,9 @@ public class requestClearanceController {
             return;
         }
 
-        // Demo validation
+        // Demo validation only
         boolean aircraftReady = true;
         boolean checklistCompleted = true;
-
 
         if (!aircraftReady) {
 
@@ -78,7 +153,6 @@ public class requestClearanceController {
             return;
         }
 
-
         if (!checklistCompleted) {
 
             cheaklistmassage.setText(
@@ -89,27 +163,70 @@ public class requestClearanceController {
             return;
         }
 
+        try {
 
-        showaicraftnotreadymassage.setVisible(false);
-        cheaklistmassage.setVisible(false);
+            // Read previous clearance requests
+            ArrayList<FlightClearance> clearanceList =
+                    readClearance(BIN_FILE);
 
-        aircraftreadinessmassage.setText(
-                "Aircraft readiness verified."
-        );
+            // Create new clearance request
+            FlightClearance clearance =
+                    new FlightClearance(
+                            flightId,
+                            "Pending",
+                            LocalDateTime.now().toString()
+                    );
 
-        aircraftreadinessmassage.setVisible(true);
+            // Add new request
+            clearanceList.add(clearance);
 
+            // Save all requests
+            rewriteClearance(BIN_FILE, clearanceList);
 
-        Alert alert = new Alert(Alert.AlertType.INFORMATION);
+            showaicraftnotreadymassage.setVisible(false);
+            cheaklistmassage.setVisible(false);
 
-        alert.setTitle("Clearance Request");
-        alert.setHeaderText("Request Submitted");
+            aircraftreadinessmassage.setText(
+                    "Aircraft readiness verified."
+            );
 
-        alert.setContentText(
-                "Flight ID: " + flightId +
-                        "\nClearance request submitted successfully."
-        );
+            aircraftreadinessmassage.setVisible(true);
 
-        alert.showAndWait();
+            Alert alert = new Alert(Alert.AlertType.INFORMATION);
+
+            alert.setTitle("Clearance Request");
+            alert.setHeaderText("Request Submitted");
+
+            alert.setContentText(
+                    "Flight ID: " + flightId +
+                            "\nStatus: Pending" +
+                            "\nClearance request submitted successfully."
+            );
+
+            alert.showAndWait();
+
+            System.out.println(
+                    "Clearance request saved successfully!"
+            );
+
+            System.out.println(
+                    "Total requests: " + clearanceList.size()
+            );
+
+        } catch (IOException e) {
+
+            Alert alert = new Alert(Alert.AlertType.ERROR);
+
+            alert.setTitle("Save Error");
+            alert.setHeaderText("Clearance Request Failed");
+
+            alert.setContentText(
+                    "Could not save clearance request."
+            );
+
+            alert.showAndWait();
+
+            e.printStackTrace();
+        }
     }
 }

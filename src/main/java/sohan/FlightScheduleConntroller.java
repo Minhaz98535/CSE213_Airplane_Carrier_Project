@@ -9,13 +9,13 @@ import NonUser.FlightSchedule;
 public class FlightScheduleConntroller {
 
     @FXML
-    private TableColumn<?, ?> date;
+    private TableColumn<FlightSchedule,String> date;
 
     @FXML
-    private TableColumn<?, ?> launchtime;
+    private TableColumn<FlightSchedule,Integer> launchtime;
 
     @FXML
-    private TableColumn<?, ?> flightno;
+    private TableColumn<FlightSchedule,Integer> flightno;
 
     @FXML
     private Label flightschedule;
@@ -30,7 +30,7 @@ public class FlightScheduleConntroller {
     private DatePicker flightscheduledate;
 
     @FXML
-    private TableColumn<?, ?> status;
+    private TableColumn<FlightSchedule,String> status;
 
     @FXML
     public void initialize() {

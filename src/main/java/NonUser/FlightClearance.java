@@ -21,6 +21,10 @@ public class FlightClearance {
         this.status = status;
     }
 
+    public FlightClearance(String flightId, String pending, String string) {
+        
+    }
+
     public String getFlightId() {
         return flightId;
     }

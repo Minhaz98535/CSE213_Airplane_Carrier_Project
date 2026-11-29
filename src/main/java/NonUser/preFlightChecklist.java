@@ -22,6 +22,10 @@ public class preFlightChecklist {
         this.communicationSystemChecked = communicationSystemChecked;
     }
 
+    public preFlightChecklist(boolean fuelChecked, boolean engineChecked, boolean communicationChecked, String string) {
+        
+    }
+
     public boolean isFuelLevelChecked() {
         return fuelLevelChecked;
     }

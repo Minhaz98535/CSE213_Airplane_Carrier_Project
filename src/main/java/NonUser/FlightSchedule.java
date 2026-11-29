@@ -20,6 +20,13 @@ public class FlightSchedule implements Serializable {
         this.isPending = isPending;
     }
 
+
+
+    public FlightSchedule(String flightId, String departureTime, String arrivalTime, String observations, String additionalRemarks, String string, String missionName) {
+
+        this.missionName = missionName;
+    }
+
     public int getFlightId() {
         return flightId;
     }

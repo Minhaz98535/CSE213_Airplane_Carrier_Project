@@ -1,9 +1,13 @@
 import NonUser.Aircraftinspection;
+import User.Aircraft;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.control.ComboBox;
 import javafx.scene.control.DatePicker;
 import javafx.scene.control.TextArea;
+
+import java.io.IOException;
+import java.util.ArrayList;
 
 public class AircraftInspectionController {
 
@@ -30,6 +34,7 @@ public class AircraftInspectionController {
 
     @FXML
     private ComboBox<String> saftyComboBox;
+
 
     @FXML
     public void initialize() {
