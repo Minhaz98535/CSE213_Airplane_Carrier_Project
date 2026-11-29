@@ -1,17 +1,15 @@
 package minhaz;
 
+import NonUser.InventoryItem;
 import NonUser.Message;
-import User.User;
 import com.example.airplane_carrier_project_cse213.AppendableObjectOutputStream;
 import com.example.airplane_carrier_project_cse213.Helper;
 import javafx.event.ActionEvent;
 import javafx.scene.control.*;
 
-import java.io.File;
-import java.io.FileOutputStream;
-import java.io.IOException;
-import java.io.ObjectOutputStream;
+import java.io.*;
 import java.time.LocalDate;
+import java.util.ArrayList;
 
 public class FdoCreateEmergencyMessage
 {
@@ -44,6 +42,29 @@ public class FdoCreateEmergencyMessage
         oos.writeObject(u);
         oos.close();
     }
+    public ArrayList<Message> readMessages(String binFile) throws IOException {
+        ArrayList <Message> messageArrayList = new ArrayList<>();
+        File f;
+        FileInputStream fis;
+        ObjectInputStream ois;
+        f = new File(binFile);
+        if (!f.exists() || f.length() == 0) {
+            return messageArrayList;
+        }
+        fis = new FileInputStream(f);
+        ois = new ObjectInputStream(fis);
+        Message m;
+        try{
+            while(true){
+                m = (Message) ois.readObject();
+                messageArrayList.add(m);
+            }
+        }catch (EOFException | ClassNotFoundException e){
+        }
+
+        ois.close();
+        return messageArrayList;
+    }
 
     @javafx.fxml.FXML
     public void initialize() {
@@ -57,9 +78,14 @@ public class FdoCreateEmergencyMessage
         String messageContent = messageContentTextArea.getText();
         String urgencyLevel = urgencyLevelComboBox.getValue();
         LocalDate sendingDate = LocalDate.now();
+        int id = 100;
+        ArrayList<Message> messages = readMessages("messages.bin");
+        for(Message m : messages){
+            id++;
+        }
 
         Message m = new Message(
-                subject, "Flight Deck Officer", messageContent, urgencyLevel, "Received", sendingDate
+                id, subject, "Flight Deck Officer", messageContent, urgencyLevel, "Received", sendingDate
         );
         writeToBin("messages.bin", m);
         Alert a = new Alert(Alert.AlertType.CONFIRMATION);
