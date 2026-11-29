@@ -26,11 +26,9 @@ public class FlightDeckOfficerDashboardViewController
     @javafx.fxml.FXML
     private Button inventoryReportsSceneButton;
     @javafx.fxml.FXML
-    private Button navigationSceneButton1;
-    @javafx.fxml.FXML
-    private Button authoriseResupplyViewButton;
-    @javafx.fxml.FXML
     private Button appointmentViewButton;
+    @javafx.fxml.FXML
+    private Button navigationSceneButton;
 
     @javafx.fxml.FXML
     public void initialize() {
@@ -74,10 +72,5 @@ public class FlightDeckOfficerDashboardViewController
     @javafx.fxml.FXML
     public void appointmentViewButtonOnAction(ActionEvent actionEvent) throws IOException {
         Helper.sceneSwitcher(actionEvent, "/com/example/airplane_carrier_project_cse213/minhaz/fdo-create-appointments-view.fxml");
-    }
-
-    @javafx.fxml.FXML
-    public void authoriseResupplyViewButtonOnAction(ActionEvent actionEvent) throws IOException {
-        Helper.sceneSwitcher(actionEvent, "/com/example/airplane_carrier_project_cse213/minhaz/fdo-authorise-resupply-view.fxml");
     }
 }
