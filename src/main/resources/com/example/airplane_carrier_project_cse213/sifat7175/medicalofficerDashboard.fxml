@@ -69,20 +69,6 @@
             <Font name="Arial" size="19.0" />
         </font>
     </Button>
-    <VBox layoutX="789.0" layoutY="109.0" prefHeight="93.0" prefWidth="210.0" style="-fx-background-color: lightblue;">
-        <children>
-            <Label alignment="CENTER" prefHeight="50.0" prefWidth="310.0" text="Medical Supply Status">
-                <font>
-                    <Font size="18.0" />
-                </font>
-            </Label>
-            <Label fx:id="medicalsupplystatuslable" alignment="CENTER" prefHeight="77.0" prefWidth="310.0" text="96%">
-                <font>
-                    <Font size="45.0" />
-                </font>
-            </Label>
-        </children>
-    </VBox>
     <Label layoutX="276.0" layoutY="266.0" prefHeight="38.0" prefWidth="232.0" text="Current Patients">
         <font>
             <Font name="System Bold" size="18.0" />
@@ -103,37 +89,17 @@
             <Font name="Arial" size="19.0" />
         </font>
     </Button>
-    <TableView fx:id="crewidTC" layoutX="272.0" layoutY="321.0" prefHeight="147.0" prefWidth="708.0">
+    <TableView fx:id="currentpatienttableview" layoutX="272.0" layoutY="321.0" prefHeight="147.0" prefWidth="708.0">
         <columns>
-            <TableColumn fx:id="vesselidTableCollumn" prefWidth="170.2760009765625" text="CrewID" />
+            <TableColumn fx:id="crewidTC" prefWidth="170.2760009765625" text="CrewID" />
             <TableColumn fx:id="crewnameTC" prefWidth="292.47821044921875" text="Crew Name" />
             <TableColumn fx:id="risklevelTC" prefWidth="245.02178955078125" text="Risk Level" />
         </columns>
     </TableView>
-    <Label fx:id="vesselLable" alignment="CENTER" layoutX="324.0" layoutY="113.0" prefHeight="86.0" prefWidth="174.0" style="-fx-background-color: lightblue;" text="Active Patient" textAlignment="CENTER">
-        <font>
-            <Font size="26.0" />
-        </font>
-    </Label>
-    <Button layoutX="576.0" layoutY="227.0" mnemonicParsing="false" onAction="#refreshbuttonOAC" prefHeight="26.0" prefWidth="192.0" style="-fx-background-color: lightgray;" text="Refresh">
+    <Button layoutX="486.0" layoutY="228.0" mnemonicParsing="false" onAction="#refreshbuttonOAC" prefHeight="26.0" prefWidth="192.0" style="-fx-background-color: lightgray;" text="Refresh">
         <font>
             <Font name="System Bold" size="10.0" />
         </font>
     </Button>
-      <Label fx:id="activepatientlable" contentDisplay="CENTER" layoutX="401.0" layoutY="174.0" prefHeight="27.0" prefWidth="20.0" text="9">
-         <font>
-            <Font name="Arial Bold" size="23.0" />
-         </font>
-      </Label>
-      <Label fx:id="pendingpilotfitnesstestlable" alignment="CENTER" layoutX="539.0" layoutY="141.0" prefHeight="66.0" prefWidth="210.0" style="-fx-background-color: lightblue;" text="8">
-         <font>
-            <Font size="45.0" />
-         </font>
-      </Label>
-      <Label alignment="CENTER" layoutX="539.0" layoutY="104.0" prefHeight="50.0" prefWidth="210.0" style="-fx-background-color: lightblue;" text="Pending Pilot Fitness Test">
-         <font>
-            <Font name="System Bold" size="14.0" />
-         </font>
-      </Label>
 </children>
 </AnchorPane>
