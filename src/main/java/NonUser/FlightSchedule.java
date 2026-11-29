@@ -27,6 +27,10 @@ public class FlightSchedule implements Serializable {
         this.missionName = missionName;
     }
 
+    public FlightSchedule(String flightId, String departureTime, String arrivalTime, String observations, String additionalRemarks, String string) {
+        
+    }
+
     public int getFlightId() {
         return flightId;
     }

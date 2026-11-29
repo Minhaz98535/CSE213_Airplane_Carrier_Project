@@ -1,21 +1,25 @@
-
 package sohan;
 
-import javafx.fxml.FXML;
-import javafx.event.ActionEvent;
-
-import javafx.scene.control.TableView;
-import javafx.scene.control.TableColumn;
-import javafx.scene.control.TextField;
-import javafx.scene.control.Alert;
-import javafx.scene.control.cell.PropertyValueFactory;
+import NonUser.MaintenanceInfo;
 
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
+import javafx.event.ActionEvent;
+import javafx.fxml.FXML;
+import javafx.scene.control.Alert;
+import javafx.scene.control.TableColumn;
+import javafx.scene.control.TableView;
+import javafx.scene.control.TextField;
+import javafx.scene.control.cell.PropertyValueFactory;
 
+import java.io.*;
 import java.time.LocalDate;
+import java.util.ArrayList;
 
 public class MaintanceRecordController {
+
+    private static final String BIN_FILE =
+            "data/MaintenanceRecord.bin";
 
     @FXML
     private TableView<MaintenanceInfo> maintenanceTable;
@@ -38,38 +42,86 @@ public class MaintanceRecordController {
     @FXML
     private TableColumn<MaintenanceInfo, String> typeColumn;
 
-
     private final ObservableList<MaintenanceInfo> allRecords =
             FXCollections.observableArrayList();
-
 
     @FXML
     public void initialize() {
 
+        // Connect model properties with TableView columns
         recordIdColumn.setCellValueFactory(
-                new PropertyValueFactory<>("recordId")
-        );
+                new PropertyValueFactory<>("recordId"));
 
         aircraftIdColumn.setCellValueFactory(
-                new PropertyValueFactory<>("aircraftId")
-        );
+                new PropertyValueFactory<>("aircraftId"));
 
         dateColumn.setCellValueFactory(
-                new PropertyValueFactory<>("date")
-        );
+                new PropertyValueFactory<>("date"));
 
         typeColumn.setCellValueFactory(
-                new PropertyValueFactory<>("type")
-        );
+                new PropertyValueFactory<>("type"));
 
         statusColumn.setCellValueFactory(
-                new PropertyValueFactory<>("status")
-        );
+                new PropertyValueFactory<>("status"));
 
+        loadRecords();
+        maintenanceTable.setItems(allRecords);
+    }
 
-        // Demo maintenance records
+    // Load records from BIN file
+    @SuppressWarnings("unchecked")
+    private void loadRecords() {
+
+        File file = new File(BIN_FILE);
+
+        if (!file.exists()) {
+            loadDemoRecords();
+            saveRecords();
+            return;
+        }
+
+        try (ObjectInputStream input =
+                     new ObjectInputStream(new FileInputStream(file))) {
+
+            ArrayList<MaintenanceInfo> records =
+                    (ArrayList<MaintenanceInfo>) input.readObject();
+
+            allRecords.setAll(records);
+
+        } catch (IOException | ClassNotFoundException |
+                 ClassCastException e) {
+
+            showAlert("File Error",
+                    "Could not load maintenance records: " + e.getMessage());
+        }
+    }
+
+    // Save all records to BIN file
+    private void saveRecords() {
+
+        File folder = new File("data");
+
+        if (!folder.exists()) {
+            folder.mkdirs();
+        }
+
+        try (ObjectOutputStream output =
+                     new ObjectOutputStream(
+                             new FileOutputStream(BIN_FILE))) {
+
+            output.writeObject(new ArrayList<>(allRecords));
+
+        } catch (IOException e) {
+
+            showAlert("Save Error",
+                    "Could not save maintenance records: " + e.getMessage());
+        }
+    }
+
+    // Initial demo data: used only when BIN file does not exist
+    private void loadDemoRecords() {
+
         allRecords.setAll(
-
                 new MaintenanceInfo(
                         "MR-101",
                         "AC-101",
@@ -94,24 +146,16 @@ public class MaintanceRecordController {
                         "In Progress"
                 )
         );
-
-        maintenanceTable.setItems(
-                FXCollections.observableArrayList(allRecords)
-        );
     }
 
-
+    // Search records
     @FXML
     public void searchButton(ActionEvent actionEvent) {
 
         String searchText = searchField.getText();
 
         if (searchText == null || searchText.trim().isEmpty()) {
-
-            maintenanceTable.setItems(
-                    FXCollections.observableArrayList(allRecords)
-            );
-
+            maintenanceTable.setItems(allRecords);
             return;
         }
 
@@ -134,59 +178,40 @@ public class MaintanceRecordController {
         maintenanceTable.setItems(filteredRecords);
 
         if (filteredRecords.isEmpty()) {
-
-            Alert alert = new Alert(Alert.AlertType.INFORMATION);
-            alert.setTitle("Search Result");
-            alert.setHeaderText("No Record Found");
-            alert.setContentText(
-                    "No maintenance record matches your search."
-            );
-            alert.showAndWait();
+            showAlert("Search Result",
+                    "No maintenance record matches your search.");
         }
     }
 
+    // Update a maintenance record's status and save it
+    public void updateStatus(String recordId, String newStatus) {
 
-    // Demo model class
-    public static class MaintenanceInfo {
-
-        private String recordId;
-        private String aircraftId;
-        private LocalDate date;
-        private String type;
-        private String status;
-
-        public MaintenanceInfo(
-                String recordId,
-                String aircraftId,
-                LocalDate date,
-                String type,
-                String status
-        ) {
-            this.recordId = recordId;
-            this.aircraftId = aircraftId;
-            this.date = date;
-            this.type = type;
-            this.status = status;
+        if (recordId == null || newStatus == null ||
+                newStatus.trim().isEmpty()) {
+            return;
         }
 
-        public String getRecordId() {
-            return recordId;
+        for (MaintenanceInfo record : allRecords) {
+
+            if (record.getRecordId().equalsIgnoreCase(recordId)) {
+
+                record.setStatus(newStatus);
+                saveRecords();
+
+                maintenanceTable.refresh();
+                return;
+            }
         }
 
-        public String getAircraftId() {
-            return aircraftId;
-        }
+        showAlert("Update Error", "Maintenance record not found.");
+    }
 
-        public LocalDate getDate() {
-            return date;
-        }
+    private void showAlert(String title, String message) {
 
-        public String getType() {
-            return type;
-        }
-
-        public String getStatus() {
-            return status;
-        }
+        Alert alert = new Alert(Alert.AlertType.INFORMATION);
+        alert.setTitle(title);
+        alert.setHeaderText(null);
+        alert.setContentText(message);
+        alert.showAndWait();
     }
 }

@@ -8,7 +8,9 @@ import javafx.scene.control.ComboBox;
 import javafx.scene.control.Label;
 import javafx.scene.control.TextArea;
 
+import javax.print.attribute.standard.Severity;
 import java.io.*;
+import java.time.LocalDate;
 import java.util.ArrayList;
 
 public class ReportAircraftIssueController {
@@ -173,9 +175,10 @@ public class ReportAircraftIssueController {
 
 
             // Create new report
+            LocalDate Severity = null;
             FlightReport report = new FlightReport(
                     aircraftId,
-                    severity,
+                    Severity,
                     category,
                     problem,
                     observation
