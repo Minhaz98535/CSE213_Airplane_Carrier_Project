@@ -19,8 +19,6 @@ public class CarrierNavigationNearByTrackingVesselViewController {
     @FXML
     private TableColumn<gps, String> aisTC;
     @FXML
-    private Label norisklabel;
-    @FXML
     private TableColumn<gps, Double> rangeTC;
     @FXML
     private Label nearbyvessellable;
@@ -54,12 +52,12 @@ public class CarrierNavigationNearByTrackingVesselViewController {
         NearbyvewsselTableView.getItems().addAll(vessels);
         nearbyvessellable.setText(String.format("%02d", vessels.size()));
 
-        norisklabel.setText("No Risk");
+
         emergencyNotificationLabel.setText("All clear.");
 
         for (gps v : vessels) {
             if ("High".equalsIgnoreCase(v.getRiskLevel())) {
-                norisklabel.setText("High Risk");
+
                 emergencyNotificationLabel.setText("ALERT: High-risk vessel (" + v.getVesselName() + ")");
                 break;
             }

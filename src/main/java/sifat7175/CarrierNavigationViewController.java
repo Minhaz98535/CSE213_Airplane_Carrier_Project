@@ -14,18 +14,10 @@ import java.util.ArrayList;
 
 public class CarrierNavigationViewController {
 
-    @FXML
-    private TableColumn<gps, Double> distanceTableCollumn;
-    @FXML
-    private Label vesselLable;
-    @FXML
-    private Label vessellebel;
-    @FXML
-    private TableColumn<gps, String> riskstatusTableCollumn;
-    @FXML
-    private TableColumn<gps, String> vesselidTableCollumn;
-    @FXML
-    private TableView<gps> nearbyvesseltraficTableView;
+    @FXML private TableColumn<gps, Double> distanceTableCollumn;
+    @FXML private TableColumn<gps, String> riskstatusTableCollumn;
+    @FXML private TableColumn<gps, String> vesselidTableCollumn;
+    @FXML private TableView<gps> nearbyvesseltraficTableView;
 
     @FXML
     public void initialize() {
@@ -37,10 +29,10 @@ public class CarrierNavigationViewController {
     }
 
     private void loadVessels() {
-        ArrayList<gps> vessels = gps.getDummyNearbyVessels();
         nearbyvesseltraficTableView.getItems().clear();
+        ArrayList<gps> vessels = gps.getDummyNearbyVessels();
         nearbyvesseltraficTableView.getItems().addAll(vessels);
-        vesselLable.setText(String.valueOf(vessels.size()));
+
     }
 
     @FXML
@@ -48,9 +40,10 @@ public class CarrierNavigationViewController {
         loadVessels();
     }
 
+
     @FXML
-    public void dashboardOnAction(ActionEvent actionEvent) throws IOException {
-        Helper.sceneSwitcher(actionEvent, "/com/example/airplane_carrier_project_cse213/sifat7175/carrierNavigationDashboard.fxml");
+    public void dashboardOnAction(ActionEvent actionEvent) {
+        loadVessels();
     }
 
     @FXML
@@ -65,17 +58,17 @@ public class CarrierNavigationViewController {
 
     @FXML
     public void createrouteOnAction(ActionEvent actionEvent) throws IOException {
-        Helper.sceneSwitcher(actionEvent, "/com/example/airplane_carrier_project_cse213/sifat7175/carrierNavigationCreateRoute.fxml");
+        Helper.sceneSwitcher(actionEvent, "/com/example/airplane_carrier_project_cse213/sifat7175/carriernavigationCreateRoute.fxml");
     }
 
     @FXML
     public void chartoverlaysOnAction(ActionEvent actionEvent) throws IOException {
-        Helper.sceneSwitcher(actionEvent, "/com/example/airplane_carrier_project_cse213/sifat7175/carrierNavigationViewingNavigationHazardAlert.fxml");
+        Helper.sceneSwitcher(actionEvent, "/com/example/airplane_carrier_project_cse213/sifat7175/carrierNavigationViewingNavigationHazardsAhead.fxml");
     }
 
     @FXML
     public void windOnAction(ActionEvent actionEvent) throws IOException {
-        Helper.sceneSwitcher(actionEvent, "/com/example/airplane_carrier_project_cse213/sifat7175/carrierNavigationWindSpeedDirection.fxml");
+        Helper.sceneSwitcher(actionEvent, "/com/example/airplane_carrier_project_cse213/sifat7175/carriernavigationWindSpeedandDirection.fxml");
     }
 
     @FXML
@@ -95,6 +88,6 @@ public class CarrierNavigationViewController {
 
     @FXML
     public void logoutOnAction(ActionEvent actionEvent) throws IOException {
-        Helper.sceneSwitcher(actionEvent, "/com/example/airplane_carrier_project_cse213/login-view.fxml");
+        Helper.sceneSwitcher(actionEvent, "/com/example/airplane_carrier_project_cse213/login.fxml");
     }
 }

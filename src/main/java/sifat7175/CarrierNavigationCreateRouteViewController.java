@@ -105,6 +105,6 @@ public class CarrierNavigationCreateRouteViewController {
 
     @FXML
     public void backOnActionButton(ActionEvent actionEvent) throws IOException {
-        Helper.sceneSwitcher(actionEvent, "/com/example/airplane_carrier_project_cse213/sifat7175/carrierNavigationView.fxml");
+        Helper.sceneSwitcher(actionEvent, "/com/example/airplane_carrier_project_cse213/sifat7175/carrierNavigationDashboard.fxml");
     }
 }
