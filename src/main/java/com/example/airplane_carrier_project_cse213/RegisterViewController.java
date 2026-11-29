@@ -75,6 +75,7 @@ public class RegisterViewController
     public void userRegisterBTN(ActionEvent actionEvent) throws IOException {
         ArrayList<User> users =  readUsers("users.bin");
         UserManager userManager = new UserManager();
+
         int uid = userManager.generateNewUserId(roleCB.getValue(), users);
         User u = new User(
                 fullNameTF.getText(),
