@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
 <?import javafx.scene.control.Button?>
-<?import javafx.scene.control.ComboBox?>
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.control.TableColumn?>
 <?import javafx.scene.control.TableView?>
@@ -28,28 +27,11 @@
                 <Font name="System Bold" size="26.0" />
             </font>
         </Button>
-      <Text layoutX="36.0" layoutY="112.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Filter">
-         <font>
-            <Font name="System Bold" size="29.0" />
-         </font>
-      </Text>
-      <ComboBox fx:id="filteralldatesCMB" layoutX="31.0" layoutY="147.0" prefWidth="150.0" promptText="All Dates" />
-      <ComboBox fx:id="filtercasetypeCMB" layoutX="234.0" layoutY="147.0" prefWidth="150.0" promptText="Case Type" />
-      <ComboBox fx:id="filterstatusCMB" layoutX="596.0" layoutY="147.0" prefWidth="150.0" promptText="Status" />
-      <ComboBox fx:id="filterdepartmentCMB" layoutX="780.0" layoutY="147.0" prefWidth="150.0" promptText="Department" />
-      <Label fx:id="emergencylable" layoutX="50.0" layoutY="468.0" prefHeight="47.0" prefWidth="333.0" style="-fx-background-color: red;" text="Emergency">
-         <font>
-            <Font name="System Bold" size="32.0" />
-         </font>
-      </Label>
-      <Button layoutX="280.0" layoutY="198.0" mnemonicParsing="false" onAction="#filterbuttonOAC" prefHeight="26.0" prefWidth="430.0" text="filter" />
-      <TableView fx:id="caselistTV" layoutX="50.0" layoutY="253.0" prefHeight="200.0" prefWidth="884.0">
+      <Button layoutX="277.0" layoutY="208.0" mnemonicParsing="false" onAction="#countbuttonbuttonOAC" prefHeight="26.0" prefWidth="430.0" text="Show Total Count" />
+      <TableView fx:id="caselistTC" layoutX="182.0" layoutY="290.0" prefHeight="200.0" prefWidth="638.0">
         <columns>
-          <TableColumn fx:id="caseidTC" prefWidth="152.00002670288086" text="ID" />
-          <TableColumn fx:id="patientnameTC" prefWidth="192.7999496459961" text="Patient Name" />
-            <TableColumn fx:id="departmentTC" prefWidth="161.60003662109375" text="Department" />
-            <TableColumn fx:id="appointmentdateTC" prefWidth="184.800048828125" text="Appointment Date" />
-            <TableColumn fx:id="casetypeTC" prefWidth="192.80010986328125" text="Case Type" />
+          <TableColumn fx:id="diseaseTC" prefWidth="302.3999938964844" text="Disease" />
+          <TableColumn fx:id="countTC" prefWidth="335.2000274658203" text="Count" />
         </columns>
       </TableView>
     </children>

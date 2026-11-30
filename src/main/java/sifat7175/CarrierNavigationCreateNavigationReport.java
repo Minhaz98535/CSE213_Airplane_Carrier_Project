@@ -20,9 +20,9 @@ public class CarrierNavigationCreateNavigationReport {
     @FXML
     private TextField reportidTF;
     @FXML
-    private TextArea navigationreporttextarea;
-    @FXML
     private TextField reporttypeTF;
+    @FXML
+    private TextArea navigationreporttextarea;
 
     @FXML
     public void initialize() {

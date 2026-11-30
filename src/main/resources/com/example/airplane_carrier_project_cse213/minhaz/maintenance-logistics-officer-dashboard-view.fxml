@@ -22,9 +22,9 @@
             </font>
         </Label>
         <Line endX="148.957763671875" endY="353.0" layoutX="111.0" layoutY="300.0" startX="148.95779418945312" startY="-183.50001525878906" />
-        <VBox layoutX="-1.0" layoutY="63.0" prefHeight="538.0" prefWidth="262.0" style="-fx-background-color: #f5f242;">
+        <VBox layoutX="-1.0" layoutY="63.0" prefHeight="538.0" prefWidth="262.0" style="-fx-background-color: green;">
             <children>
-                <Label alignment="CENTER" prefHeight="65.0" prefWidth="275.0" text="DASHBOARD" textAlignment="RIGHT">
+                <Label alignment="CENTER" prefHeight="65.0" prefWidth="275.0" text="DASHBOARD" textAlignment="RIGHT" textFill="WHITE">
                     <font>
                         <Font name="System Bold" size="32.0" />
                     </font>
@@ -60,19 +60,19 @@
                 <Font name="Arial Bold" size="14.0" />
             </font>
         </Button>
-        <Button fx:id="viewToolsInventoryButton" alignment="CENTER" layoutX="7.0" layoutY="410.0" mnemonicParsing="false" onAction="#viewToolsInventoryButtonOnAction" prefHeight="37.0" prefWidth="242.0" text="Tools Inventory">
+        <Button fx:id="viewToolsInventoryButton" alignment="CENTER" layoutX="6.0" layoutY="173.0" mnemonicParsing="false" onAction="#viewToolsInventoryButtonOnAction" prefHeight="37.0" prefWidth="242.0" text="Tools Inventory">
             <font>
                 <Font name="Arial" size="19.0" />
             </font>
         </Button>
         <VBox layoutX="302.0" layoutY="144.0" prefHeight="110.0" prefWidth="646.0" style="-fx-background-color: lightblue;">
             <children>
-                <Label alignment="CENTER" prefHeight="43.0" prefWidth="649.0" text="Latest Addition">
+                <Label alignment="CENTER" prefHeight="43.0" prefWidth="649.0" text="Maintenance Tool Count">
                     <font>
                         <Font size="24.0" />
                     </font>
                 </Label>
-                <Label fx:id="aircraftReadyLabel" alignment="CENTER" prefHeight="69.0" prefWidth="653.0" text="waiting to load ....">
+                <Label fx:id="mToolCountLabel" alignment="CENTER" prefHeight="69.0" prefWidth="653.0" text="waiting to load ....">
                     <font>
                         <Font size="45.0" />
                     </font>
@@ -84,25 +84,29 @@
                 <Font size="27.0" />
             </font>
         </Label>
-        <Button fx:id="reportInventorySceneButton" alignment="CENTER" layoutX="6.0" layoutY="173.0" mnemonicParsing="false" onAction="#reportInventorySceneButtonOnAction" prefHeight="37.0" prefWidth="242.0" text="Report Shortage">
-            <font>
-                <Font name="Arial" size="19.0" />
-            </font>
-        </Button>
-          <Label fx:id="crewNumberLabel" alignment="CENTER" layoutX="734.0" layoutY="358.0" nodeOrientation="LEFT_TO_RIGHT" prefHeight="70.0" prefWidth="205.0" style="-fx-background-color: lightgrey;" text="waiting">
+          <Label fx:id="totalCountLabel" alignment="CENTER" layoutX="715.0" layoutY="443.0" nodeOrientation="LEFT_TO_RIGHT" prefHeight="70.0" prefWidth="205.0" style="-fx-background-color: lightgrey;" text="waiting">
               <font>
                   <Font size="24.0" />
               </font>
           </Label>
-          <Label alignment="CENTER" layoutX="299.0" layoutY="374.0" prefHeight="42.0" prefWidth="414.0" text="Inventory Restock Application Status">
+          <Label alignment="CENTER" layoutX="357.0" layoutY="457.0" prefHeight="42.0" prefWidth="357.0" text="Inventory Item Count">
               <font>
                   <Font size="24.0" />
               </font>
           </Label>
-      <Button fx:id="updateToolsInventoryButton" alignment="CENTER" layoutX="8.0" layoutY="460.0" mnemonicParsing="false" onAction="#updateToolsInventoryButtonOnAction" prefHeight="37.0" prefWidth="242.0" text="Update Tools">
-         <font>
-            <Font name="Arial" size="19.0" />
-         </font>
-      </Button>
+      <VBox layoutX="302.0" layoutY="307.0" prefHeight="110.0" prefWidth="646.0" style="-fx-background-color: lightblue;">
+         <children>
+            <Label alignment="CENTER" prefHeight="43.0" prefWidth="649.0" text="Spare Parts Count">
+               <font>
+                  <Font size="24.0" />
+               </font>
+            </Label>
+            <Label fx:id="spCountLabel" alignment="CENTER" prefHeight="69.0" prefWidth="653.0" text="waiting to load ....">
+               <font>
+                  <Font size="45.0" />
+               </font>
+            </Label>
+         </children>
+      </VBox>
     </children>
 </AnchorPane>

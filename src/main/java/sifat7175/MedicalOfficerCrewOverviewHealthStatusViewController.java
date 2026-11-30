@@ -19,25 +19,16 @@ import java.time.LocalDate;
 
 public class MedicalOfficerCrewOverviewHealthStatusViewController {
 
-    @FXML
-    private TableColumn<PatientCase, String> fullnameTC;
-    @FXML
-    private TableView<PatientCase> crewoverviewhealthstatusTV;
-    @FXML
-    private TableColumn<PatientCase, String> departmentTC;
-    @FXML
-    private ComboBox<String> filterdeptCMB;
-    @FXML
-    private TableColumn<PatientCase, String> crewidTC;
-    @FXML
-    private TableColumn<PatientCase, String> diseaseTC;
-    @FXML
-    private DatePicker dateDatepicker;
-    @FXML
-    private TableColumn<PatientCase, String> statusTC;
-    @FXML
-    private TableColumn<PatientCase, Boolean> isolationTC;
+    @FXML private TableColumn<PatientCase, String> fullnameTC;
+    @FXML private TableView<PatientCase> crewoverviewhealthstatusTV;
+    @FXML private TableColumn<PatientCase, String> departmentTC;
+    @FXML private ComboBox<String> filterdeptCMB;
 
+    @FXML private TableColumn<PatientCase, String> diseaseTC;
+    @FXML private DatePicker dateDatepicker;
+    @FXML private TableColumn<PatientCase, String> statusTC;
+    @FXML private TableColumn<PatientCase, Boolean> isolationTC;
+    @FXML private TableColumn<PatientCase, String> crewidTC;
     @FXML
     public void initialize() {
         crewidTC.setCellValueFactory(new PropertyValueFactory<>("id"));
@@ -47,41 +38,37 @@ public class MedicalOfficerCrewOverviewHealthStatusViewController {
         statusTC.setCellValueFactory(new PropertyValueFactory<>("status"));
         isolationTC.setCellValueFactory(new PropertyValueFactory<>("isolation"));
 
-        filterdeptCMB.getItems().addAll("Navigation", "Medical", "Engineering", "Aviation");
+        filterdeptCMB.getItems().addAll("All", "Navigation", "Medical", "Engineering", "Aviation");
+        filterdeptCMB.setValue("All");
+
+        loadData(null, null);
     }
 
     @FXML
     public void loadandfilterbuttonOAC(ActionEvent actionEvent) {
         String selectedDept = filterdeptCMB.getValue();
         LocalDate selectedDate = dateDatepicker.getValue();
+        loadData(selectedDept, selectedDate);
+    }
 
-        if (selectedDept == null || selectedDate == null) {
-            return;
-        }
-
+    private void loadData(String dept, LocalDate date) {
         crewoverviewhealthstatusTV.getItems().clear();
-
         File f = new File("patient_cases.bin");
         if (!f.exists()) {
             return;
         }
 
-        try {
-            FileInputStream fis = new FileInputStream(f);
-            ObjectInputStream ois = new ObjectInputStream(fis);
-
+        try (ObjectInputStream ois = new ObjectInputStream(new FileInputStream(f))) {
             while (true) {
-                try {
-                    PatientCase pc = (PatientCase) ois.readObject();
+                PatientCase pc = (PatientCase) ois.readObject();
+                boolean matchDept = (dept == null || dept.equals("All") || pc.getDepartment().equalsIgnoreCase(dept));
+                boolean matchDate = (date == null || pc.getDate().equals(date));
 
-                    if (pc.getDepartment().equalsIgnoreCase(selectedDept) && pc.getDate().equals(selectedDate)) {
-                        crewoverviewhealthstatusTV.getItems().add(pc);
-                    }
-                } catch (EOFException e) {
-                    break;
+                if (matchDept && matchDate) {
+                    crewoverviewhealthstatusTV.getItems().add(pc);
                 }
             }
-            ois.close();
+        } catch (EOFException ignored) {
         } catch (Exception e) {
             e.printStackTrace();
         }
