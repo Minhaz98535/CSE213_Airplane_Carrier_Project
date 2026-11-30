@@ -5,6 +5,7 @@ import javafx.event.ActionEvent;
 import javafx.scene.control.*;
 
 import java.io.*;
+import java.time.LocalDate;
 import java.util.ArrayList;
 import User.UserManager;
 
@@ -76,23 +77,46 @@ public class RegisterViewController
         ArrayList<User> users =  readUsers("users.bin");
         UserManager userManager = new UserManager();
 
+        String name = fullNameTF.getText().trim();
+        String password = passwordTF.getText().trim();
+        String email = emailTF.getText().trim();
+        String gender = genderCB.getValue();
+        String role = roleCB.getValue();
+        LocalDate dob = dateOfBirthDP.getValue();
+
+        Alert a = new Alert(Alert.AlertType.ERROR);
+        if(name.isEmpty()){
+            a.setContentText("Enter you Name...");
+            a.showAndWait();
+            return;
+        }
+        if(password.isEmpty()){
+            a.setContentText("Enter a Password...");
+            a.showAndWait();
+            return;
+        }
+        if(role==null){
+            a.setContentText("Select a valid Role....");
+            a.showAndWait();
+            return;
+        }
         int uid = userManager.generateNewUserId(roleCB.getValue(), users);
         User u = new User(
-                fullNameTF.getText(),
-                emailTF.getText(),
-                passwordTF.getText(),
+                name,
+                email,
+                password,
                 mobileTF.getText(),
-                genderCB.getValue(),
-                roleCB.getValue(),
-                dateOfBirthDP.getValue(),
+                gender,
+                role,
+                dob,
                 uid
         );
         writeToBin("users.bin", u);
 
-        Alert a = new Alert(Alert.AlertType.INFORMATION);
-        a.setTitle("You have successfully register!");
-        a.setContentText("Your UserID is " + uid);
-        a.showAndWait();
+        Alert aa = new Alert(Alert.AlertType.INFORMATION);
+        aa.setTitle("You have successfully register!");
+        aa.setContentText("Your UserID is " + uid);
+        aa.showAndWait();
         Helper.sceneSwitcher(actionEvent,"login-view.fxml");
     }
 }

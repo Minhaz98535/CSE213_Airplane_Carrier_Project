@@ -83,7 +83,7 @@ public class UpdateFlightStatusViewController
         }
         rewriteFlightSchedules("flightSchedules.bin", flights);
         showAircraftIdLabel.setText("");
-        showCurrentFlightStatusLabel.setText("");
+        showCurrentFlightStatusLabel.setText(" ");
     }
 
     @javafx.fxml.FXML
